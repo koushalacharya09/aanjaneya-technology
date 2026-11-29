@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { allServices } from "@/content/services";
 import { industries } from "@/content/industries";
+import { workProjects } from "@/content/work";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...workProjects.map((project) => ({
+      url: absoluteUrl(`/work/${project.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
   ];
 }

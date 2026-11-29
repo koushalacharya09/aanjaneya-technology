@@ -14,6 +14,7 @@ import {
   homeAudit,
   homeContact,
   homeFaq,
+  homeFounderStrip,
   homeHero,
   homeIndustries,
   homeObjections,
@@ -39,6 +40,11 @@ export const metadata = createMetadata({
   path: "/",
 });
 
+const mergedFaq = [
+  ...homeObjections.items.map((i) => ({ question: i.q, answer: i.a })),
+  ...homeFaq.items,
+] as const;
+
 export default function HomePage() {
   return (
     <>
@@ -47,10 +53,7 @@ export default function HomePage() {
           organizationSchema(),
           localBusinessSchema(),
           websiteSchema(),
-          faqSchema([
-            ...homeObjections.items.map((i) => ({ question: i.q, answer: i.a })),
-            ...homeFaq.items,
-          ]),
+          faqSchema([...mergedFaq]),
         ]}
       />
 
@@ -89,6 +92,28 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Founder strip */}
+      <section className="border-b border-border bg-void text-white">
+        <Container className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="eyebrow text-saffron">{homeFounderStrip.eyebrow}</p>
+            <p className="mt-2 text-h4 text-white">
+              {homeFounderStrip.name}
+              <span className="ml-2 text-base font-medium text-saffron">
+                {homeFounderStrip.role}
+              </span>
+            </p>
+            <p className="mt-2 max-w-xl text-sm text-white/65">{homeFounderStrip.line}</p>
+          </div>
+          <Button asChild variant="outlineDark" size="lg">
+            <Link href={homeFounderStrip.href}>
+              About the founder
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
         </Container>
       </section>
 
@@ -165,7 +190,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 4. Industries */}
+      {/* 4. Industries — 6 focus */}
       <section className="section-paper border-t border-border pb-[var(--space-section-y)]">
         <Container>
           <Reveal>
@@ -175,7 +200,7 @@ export default function HomePage() {
               description={homeIndustries.description}
             />
           </Reveal>
-          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {homeIndustries.featured.map((industry) => (
               <li key={industry.slug}>
                 <Link
@@ -185,7 +210,7 @@ export default function HomePage() {
                   <SiteImage
                     src={industry.image.src}
                     alt={industry.image.alt}
-                    sizes="(max-width: 640px) 100vw, 20vw"
+                    sizes="(max-width: 640px) 100vw, 16vw"
                     className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/90 via-void/20 to-transparent" />
@@ -238,7 +263,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Why us */}
+      {/* 6. Why us */}
       <section className="section-paper section-y">
         <Container>
           <Reveal>
@@ -258,7 +283,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 8. Audit CTA */}
+      {/* 7. Audit CTA */}
       <section className="relative isolate overflow-hidden section-y">
         <SiteImage
           src={homeAudit.image.src}
@@ -291,12 +316,12 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 9. FAQ — native details so content always renders */}
+      {/* 8. Single FAQ + FAQPage schema */}
       <section className="section-paper section-y">
         <Container className="max-w-3xl">
-          <SectionHeader eyebrow={homeFaq.eyebrow} title={homeFaq.title} />
+          <SectionHeader eyebrow="FAQ" title="Questions buyers ask" />
           <div className="mt-10 divide-y divide-border border-y border-border">
-            {homeFaq.items.map((item) => (
+            {mergedFaq.map((item) => (
               <details key={item.question} className="group py-1">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-[0.9375rem] font-semibold text-ink tap-target marker:content-none dark:text-white [&::-webkit-details-marker]:hidden">
                   {item.question}
@@ -314,7 +339,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 10. Contact form */}
+      {/* 9. Contact form */}
       <section id="enquire" className="section-ink section-y relative scroll-mt-24">
         <Container className="relative z-10">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
@@ -324,14 +349,6 @@ export default function HomePage() {
               <p className="mt-5 max-w-xl text-body-lg text-white/65">
                 {homeContact.description} {site.phoneDisplay}.
               </p>
-              <ul className="mt-10 space-y-5 border-t border-white/10 pt-8">
-                {homeObjections.items.map((item) => (
-                  <li key={item.q}>
-                    <p className="text-sm font-semibold text-white">{item.q}</p>
-                    <p className="mt-1.5 text-sm text-white/60">{item.a}</p>
-                  </li>
-                ))}
-              </ul>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="primary" size="lg">
                   <a href={contactLinks.phoneHref}>Call {site.phoneDisplay}</a>

@@ -18,6 +18,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      {/* Portal target after <main> so mobile drawer links never precede main in source order */}
+      <div id="mobile-nav-portal" />
       <MobileCtaBar />
       <FloatingWhatsApp />
     </ThemeProvider>

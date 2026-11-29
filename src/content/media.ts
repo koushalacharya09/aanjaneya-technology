@@ -96,12 +96,16 @@ export const media = {
     alt: "Couple planning a move with a tablet among boxes",
   },
   industryTemple: {
-    src: `${L}/20-HQ368238.jpg`,
-    alt: "Temple gopuram — heritage and community trust",
+    src: `/media/brand/temple-abstract.svg`,
+    alt: "Abstract North Indian temple arch graphic for heritage organisations",
   },
   industryTextiles: {
     src: `/media/brand/textiles-abstract.svg`,
     alt: "Abstract textile weave graphic for handicrafts and exports",
+  },
+  industryLogistics: {
+    src: `/media/brand/logistics-abstract.svg`,
+    alt: "Abstract logistics and ecommerce routes graphic",
   },
   industryRetail: {
     src: `${L}/19-SM820920.jpg`,
@@ -112,8 +116,8 @@ export const media = {
     alt: "Founder energy in a modern coworking space",
   },
   process: {
-    src: `${L}/220-SM1072887.jpg`,
-    alt: "Advisory conversation over a laptop outdoors",
+    src: `/media/brand/process-abstract.svg`,
+    alt: "Abstract five-step delivery process graphic",
   },
   why: {
     src: `${L}/220-SM781232.jpg`,
@@ -127,6 +131,14 @@ export const media = {
     src: `/media/brand/jaipur-signal.svg`,
     alt: "Abstract Jaipur digital systems graphic — starting a partnership",
   },
+  workPlaceholder: {
+    src: `/media/brand/work-placeholder.svg`,
+    alt: "Device mockup placeholder",
+  },
+  founderPlaceholder: {
+    src: `/media/brand/jaipur-signal.svg`,
+    alt: "Founder photo placeholder",
+  },
   gallery: [
     {
       src: `${L}/220-SM993694.jpg`,
@@ -137,8 +149,8 @@ export const media = {
       alt: "Manufacturing and automation partnership",
     },
     {
-      src: `${L}/20-HQ368238.jpg`,
-      alt: "Temple heritage and community presence",
+      src: `/media/brand/temple-abstract.svg`,
+      alt: "Heritage and community presence",
     },
     {
       src: `${L}/1-SM333690.jpg`,
@@ -154,28 +166,28 @@ export const media = {
     },
   ],
   orbit: [
-    { src: `${L}/500-SM1125045.jpg`, alt: "Partnership" },
+    { src: `${L}/500-SM1124942.jpg`, alt: "Software workspace" },
     { src: `${L}/399-SM1095445.jpg`, alt: "Automation" },
     { src: `${L}/220-SM684220.jpg`, alt: "Jewellery" },
     { src: `${L}/300-SM1072492.jpg`, alt: "Education" },
     { src: `${L}/300-SM1072050.jpg`, alt: "Healthcare" },
     { src: `${L}/19-SM820920.jpg`, alt: "Retail" },
-    { src: `${L}/20-HQ368238.jpg`, alt: "Heritage" },
+    { src: `/media/brand/temple-abstract.svg`, alt: "Heritage" },
     { src: `${L}/300-SM1085013.jpg`, alt: "Startups" },
   ],
   strip: [
-    { src: `${L}/500-SM1125045.jpg`, alt: "" },
+    { src: `${L}/500-SM1124942.jpg`, alt: "" },
     { src: `${L}/220-SM684220.jpg`, alt: "" },
     { src: `${L}/399-SM1095445.jpg`, alt: "" },
     { src: `${L}/300-SM1072050.jpg`, alt: "" },
     { src: `${L}/12-SM1093208.jpg`, alt: "" },
     { src: `${L}/19-SM820920.jpg`, alt: "" },
-    { src: `${L}/20-HQ368238.jpg`, alt: "" },
+    { src: `/media/brand/temple-abstract.svg`, alt: "" },
     { src: `${L}/300-SM1085013.jpg`, alt: "" },
     { src: `${L}/1-SM984617.jpg`, alt: "" },
-    { src: `${L}/220-SM849390.jpg`, alt: "" },
+    { src: `${L}/220-SM781232.jpg`, alt: "" },
     { src: `${L}/7-SM1098395.jpg`, alt: "" },
-    { src: `${L}/500-SM1125027.jpg`, alt: "" },
+    { src: `/media/brand/jaipur-signal.svg`, alt: "" },
   ],
 } as const;
 

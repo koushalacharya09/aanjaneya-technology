@@ -4,11 +4,13 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 
-/** Animated headline: one clean sr-only sentence; visual words stay spaced. */
+/**
+ * One real <h1> with plain text. Animated words are a visual overlay only
+ * (aria-hidden) so the headline appears once in the document outline/text.
+ */
 export function KineticHeadline({
   text,
   className,
-  as: Tag = "h1",
 }: {
   text: string;
   className?: string;
@@ -18,20 +20,20 @@ export function KineticHeadline({
   const words = text.split(/\s+/).filter(Boolean);
 
   return (
-    <Tag className={cn("text-display", className)}>
-      <span className="sr-only">{text}</span>
-      <span
+    <div className={cn("relative", className)}>
+      <h1 className="text-display m-0 text-inherit opacity-0 select-none">
+        {text}
+      </h1>
+      <div
         aria-hidden="true"
-        className="flex flex-wrap gap-x-[0.3em] gap-y-[0.12em] [perspective:900px]"
+        className="pointer-events-none absolute inset-0 flex flex-wrap content-start gap-x-[0.3em] gap-y-[0.12em] [perspective:900px]"
       >
         {words.map((word, i) => (
           <span
             key={`${word}-${i}`}
-            aria-hidden="true"
             className="inline-block overflow-hidden align-bottom"
           >
             <motion.span
-              aria-hidden="true"
               className="inline-block"
               initial={
                 reduceMotion === true
@@ -47,10 +49,11 @@ export function KineticHeadline({
               style={{ transformOrigin: "bottom center", transformStyle: "preserve-3d" }}
             >
               {word}
+              {i < words.length - 1 ? "\u00A0" : ""}
             </motion.span>
           </span>
         ))}
-      </span>
-    </Tag>
+      </div>
+    </div>
   );
 }

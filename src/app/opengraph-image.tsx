@@ -10,9 +10,9 @@ export const contentType = "image/png";
 
 export default async function OgImage() {
   const logoBytes = await readFile(
-    join(process.cwd(), "public/brand/logo.jpg"),
+    join(process.cwd(), "public/brand/logo.svg"),
   );
-  const logoSrc = `data:image/jpeg;base64,${logoBytes.toString("base64")}`;
+  const logoSrc = `data:image/svg+xml;base64,${logoBytes.toString("base64")}`;
 
   return new ImageResponse(
     (

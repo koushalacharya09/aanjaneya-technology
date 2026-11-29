@@ -24,10 +24,10 @@ export const keywordMap = {
       "Websites and digital systems for jewellery, schools, healthcare, manufacturing, retail and more—built for Jaipur businesses that need real enquiries.",
   },
   work: {
-    primary: "industry website development Jaipur",
-    title: "Industry Work | Aanjaneya Technology Jaipur",
+    primary: "web development portfolio Jaipur",
+    title: "Work & Portfolio | Aanjaneya Technology Jaipur",
     description:
-      "Industry-focused websites, SEO and digital systems for jewellery, education, healthcare, manufacturing and more in Jaipur.",
+      "Selected projects from Aanjaneya Technology—own ventures, internal builds and client work in Jaipur.",
   },
   contact: {
     primary: "contact Aanjaneya Technology Jaipur",

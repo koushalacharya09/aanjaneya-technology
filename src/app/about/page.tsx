@@ -22,7 +22,7 @@ const values = [
     description: "We explain trade-offs in plain language so you can decide with confidence.",
   },
   {
-    title: "Craft",
+    title: "Quality",
     description: "Details matter—performance, accessibility, and handoff quality are part of the job.",
   },
   {
@@ -31,8 +31,14 @@ const values = [
   },
   {
     title: "Honesty",
-    description: "Durable work, transparent scope, and reporting you can trust.",
+    description: "Clear scope, transparent timelines, and reporting you can trust.",
   },
+] as const;
+
+const founderHighlights = [
+  "Founder of Diksha Education",
+  "iStart Top 100 Startups (Rajasthan)",
+  "Government Delegate, Rising Rajasthan 2024 Global Investment Summit",
 ] as const;
 
 export default function AboutPage() {
@@ -58,6 +64,43 @@ export default function AboutPage() {
       </section>
 
       <section className="section-paper section-y">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[14rem_1fr] lg:items-start">
+            <div className="relative aspect-[4/5] w-full max-w-[14rem] overflow-hidden border border-border bg-void">
+              <SiteImage
+                src={media.founderPlaceholder.src}
+                alt={media.founderPlaceholder.alt}
+                sizes="224px"
+                className="absolute inset-0 opacity-80"
+              />
+              <span className="absolute inset-x-2 bottom-2 rounded-sm bg-void/85 px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-saffron">
+                [PLACEHOLDER: photo]
+              </span>
+            </div>
+            <div>
+              <p className="eyebrow text-saffron">Founder</p>
+              <h2 className="mt-3 text-h2 text-ink dark:text-white">
+                Koushal Acharya
+                <span className="mt-1 block text-lg font-medium text-saffron">Founder</span>
+              </h2>
+              <p className="mt-5 max-w-2xl text-body-lg text-muted">
+                Aanjaneya exists because Jaipur businesses deserve digital work that
+                gets them found, earns trust online, and turns visits into enquiries—
+                without jargon or empty promises. We build what operators can actually run.
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-border pt-6">
+                {founderHighlights.map((item) => (
+                  <li key={item} className="text-sm font-medium text-ink dark:text-white">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="section-paper border-t border-border section-y">
         <Container className="max-w-3xl">
           <SectionHeader
             eyebrow="Story"
@@ -134,8 +177,8 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <SiteImage
-              src={media.process.src}
-              alt={media.process.alt}
+              src={media.serviceWeb.src}
+              alt={media.serviceWeb.alt}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="absolute inset-0"
             />

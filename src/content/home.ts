@@ -26,7 +26,7 @@ export const homeProblems = {
     },
     {
       problem: "The site doesn’t feel trustworthy",
-      solution: "Premium craft, mobile clarity and proof that you’re serious.",
+      solution: "Clear design, mobile clarity and proof that you’re serious.",
       image: media.problemTrust,
     },
     {
@@ -93,7 +93,7 @@ const industryImageMap: Record<string, MediaAsset> = {
   "temples-religious-trusts": media.industryTemple,
   "retail-local-business": media.industryRetail,
   "professional-services": media.why,
-  "logistics-ecommerce": media.industryManufacturing,
+  "logistics-ecommerce": media.industryLogistics,
   startups: media.industryStartup,
 };
 
@@ -101,12 +101,20 @@ export const homeIndustries = {
   eyebrow: "Focus industries",
   title: "Where we go deep first",
   description:
-    "Jewellery, textiles, education, healthcare and manufacturing in Jaipur—plus more verticals when the fit is clear.",
-  featured: priorityIndustries.slice(0, 5).map((industry) => ({
+    "Jewellery, textiles, education, healthcare, manufacturing and retail in Jaipur—plus more verticals when the fit is clear.",
+  featured: priorityIndustries.slice(0, 6).map((industry) => ({
     ...industry,
     image: industryImageMap[industry.slug] ?? media.industryRetail,
   })),
   allCount: industries.length,
+} as const;
+
+export const homeFounderStrip = {
+  eyebrow: "Leadership",
+  name: "Koushal Acharya",
+  role: "Founder",
+  line: "Building Aanjaneya so Jaipur businesses get found online and turn visits into real enquiries.",
+  href: "/about",
 } as const;
 
 export const homeAreas = {
@@ -195,7 +203,7 @@ export const homeFaq = {
 
 export const homeContact = {
   eyebrow: "Start a conversation",
-  title: "Tell us what you want customers to feel online",
+  title: "Get a free consultation for your business.",
   description:
     "Share a few details. We reply with clarifying questions and a sensible next step. Prefer voice? Call or WhatsApp.",
 } as const;

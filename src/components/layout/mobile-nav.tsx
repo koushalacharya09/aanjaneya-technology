@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -33,7 +33,12 @@ type MobileNavProps = {
 export function MobileNav({ headerTone = "dark" }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [portalNode, setPortalNode] = useState<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    setPortalNode(document.getElementById("mobile-nav-portal"));
+  }, []);
 
   let linkIndex = 0;
 
@@ -55,8 +60,8 @@ export function MobileNav({ headerTone = "dark" }: MobileNavProps) {
       </Dialog.Trigger>
 
       <AnimatePresence>
-        {open ? (
-          <Dialog.Portal forceMount>
+        {open && portalNode ? (
+          <Dialog.Portal forceMount container={portalNode}>
             <Dialog.Overlay asChild>
               <motion.div
                 className="fixed inset-0 z-50 bg-ink/60 lg:hidden"

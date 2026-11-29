@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract five-step delivery process graphic">
+  <rect width="1600" height="900" fill="#12080a"/>
+  <g fill="none" stroke="#e8a317" stroke-width="3">
+    <circle cx="200" cy="450" r="48"/>
+    <circle cx="500" cy="450" r="48"/>
+    <circle cx="800" cy="450" r="48"/>
+    <circle cx="1100" cy="450" r="48"/>
+    <circle cx="1400" cy="450" r="48"/>
+    <path d="M248 450 H452 M548 450 H752 M848 450 H1052 M1148 450 H1352"/>
+  </g>
+  <g fill="#f7f3ee" font-family="Manrope,Segoe UI,sans-serif" font-size="28" font-weight="700" text-anchor="middle">
+    <text x="200" y="460">01</text>
+    <text x="500" y="460">02</text>
+    <text x="800" y="460">03</text>
+    <text x="1100" y="460">04</text>
+    <text x="1400" y="460">05</text>
+  </g>
+  <text x="80" y="160" fill="#e8a317" font-family="Manrope,Segoe UI,sans-serif" font-size="28" font-weight="600" letter-spacing="4">PROCESS</text>
+  <text x="80" y="220" fill="#f7f3ee" font-family="Manrope,Segoe UI,sans-serif" font-size="48" font-weight="700">Discover ’ Plan ’ Build ’ Launch ’ Grow</text>
+</svg>
