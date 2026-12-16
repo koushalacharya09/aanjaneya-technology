@@ -1,5 +1,6 @@
 import { priorityIndustries, services, site, techStackGroups } from "@/content/site";
 import { insights } from "@/content/insights/articles";
+import { buyerModes, caseStudies } from "@/content/proof";
 
 export const homeHero = {
   eyebrow: site.tagline,
@@ -7,6 +8,18 @@ export const homeHero = {
   sub: site.supportingLine,
   primaryCta: site.primaryCta,
   secondaryCta: site.proposalCta,
+} as const;
+
+export const homeBuyers = {
+  eyebrow: "Choose your path",
+  title: "Three buyers. Three next steps.",
+  items: buyerModes,
+} as const;
+
+export const homeProof = {
+  eyebrow: "Proof",
+  title: "Outcomes we can defend. Names when permitted.",
+  items: caseStudies,
 } as const;
 
 export const homeServices = {
@@ -76,31 +89,31 @@ export const homeFaq = {
         "Jaipur is the headquarters. We deliver remotely across India and to clients in the UK, EU, US and Middle East, with a scheduled timezone overlap.",
     },
     {
-      question: "What does a website cost?",
+      question: "How fast do you reply on WhatsApp?",
       answer:
-        "A focused marketing site is often in the ₹1.5–6 lakh band when scope and content are clear. Software is priced per module. We confirm the band before a proposal.",
-    },
-    {
-      question: "Who owns the work?",
-      answer:
-        "You do, on the terms in the statement of work, after the related invoices are paid. Third-party licences stay under their own terms.",
+        "Mon–Sat 10:00–19:00 IST we aim to reply to website WhatsApp briefs within 15 minutes. Outside hours we reply next working window.",
     },
     {
       question: "Do you publish client logos?",
       answer:
-        "Only with permission, and only when we can discuss the work. Until then, this site does not show logos, testimonials or performance claims.",
+        "Only with permission. Until then we publish anonymized case studies with metrics we can defend.",
+    },
+    {
+      question: "What does AI work actually include?",
+      answer:
+        "RAG over private docs, document intelligence, WhatsApp ops bots, workflow automation, evaluation sets, and basic MLOps — not a chatbot demo.",
     },
     {
       question: "How do we start?",
       answer:
-        "Book a consultation, or request a proposal if you already know the outcome and the date.",
+        "Book a consultation, continue on WhatsApp with a prefilled brief, or request a proposal if you already know the outcome and the date.",
     },
   ],
 } as const;
 
 export const homeContact = {
   eyebrow: "Consultation",
-  title: "Book a consultation.",
+  title: "Book a consultation — or continue on WhatsApp.",
   description:
-    "Tell us the outcome and the date you care about. We reply with questions or a refusal—not a generic deck.",
+    "Tell us the outcome and the date you care about. Form submissions open the same brief on WhatsApp for the fastest follow-up.",
 } as const;

@@ -131,6 +131,23 @@ export function LeadForm({
       }
 
       trackEvent("form_submit", { formType });
+      try {
+        const brief = [
+          `Hi Aanjaneya — I just submitted a ${formType} form.`,
+          values.name ? `Name: ${values.name}` : null,
+          values.businessName ? `Business: ${values.businessName}` : null,
+          values.phone ? `Phone: ${values.phone}` : null,
+          values.service ? `Service: ${values.service}` : null,
+          values.industry ? `Industry: ${values.industry}` : null,
+          `Page: ${values.sourcePage || window.location.pathname}`,
+          values.description ? `Brief: ${values.description}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n");
+        sessionStorage.setItem("aanjaneya_quote_wa", brief);
+      } catch {
+        /* ignore */
+      }
       router.push(payload.redirectTo ?? "/thank-you");
     } catch {
       setServerError("Network error. Please try again or WhatsApp us.");

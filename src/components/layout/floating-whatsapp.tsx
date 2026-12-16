@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 
 import { CONSENT_EVENT, CONSENT_KEY } from "@/components/consent/cookie-banner";
-import { contactLinks, site } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
+import { buildWhatsAppBrief, whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 function subscribe(onStoreChange: () => void) {
@@ -39,10 +40,11 @@ export function FloatingWhatsApp() {
     return () => window.clearTimeout(t);
   }, [consentDone]);
 
-  const pageName =
-    pathname === "/" ? "the homepage" : pathname.replace(/^\//, "").replace(/-/g, " ");
-  const href = contactLinks.whatsappWithMessage(
-    `Hi ${site.shortName}, I have a question about ${pageName}.`,
+  const href = whatsappHref(
+    buildWhatsAppBrief({
+      intent: "Website chat",
+      pagePath: pathname,
+    }),
   );
 
   if (!visible) return null;
@@ -60,13 +62,14 @@ export function FloatingWhatsApp() {
         )}
         role="tooltip"
       >
-        Chat with us
+        WhatsApp · ~15 min IST
       </div>
       <Link
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
+        onClick={() => trackEvent("whatsapp_float_click", { path: pathname })}
         className="tap-target inline-flex size-12 items-center justify-center rounded-md bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 hover:bg-[#1ebe57]"
       >
         <MessageCircle className="size-5" />

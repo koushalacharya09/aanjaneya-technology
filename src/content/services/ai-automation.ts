@@ -3,13 +3,13 @@ export const serviceAiAutomation = {
   name: "AI & Automation",
   shortName: "AI & Automation",
   primaryKeyword: "AI automation company in Jaipur",
-  eyebrow: "Practical intelligence",
-  headline: "Automate busywork without breaking how you operate",
-  headlineAccent: "busywork",
+  eyebrow: "AI · RAG · automation · MLOps",
+  headline: "Applied AI with retrieval, evaluation, and human override",
+  headlineAccent: "retrieval",
   summary:
-    "Workflow automation and applied AI that remove repetitive steps your team already resents.",
+    "RAG assistants, document intelligence, WhatsApp ops bots, and workflow automation — with evals, logs, and escalation paths.",
   heroSub:
-    "We identify high-volume, rule-heavy tasks, then implement automation and AI helpers that staff can trust, override, and improve over time.",
+    "We ship systems that cite approved sources, fail closed when confidence is low, and leave an audit trail your ops lead can trust.",
   whoFor: {
     title: "Who this service is for",
     items: [
@@ -169,32 +169,70 @@ export const serviceAiAutomation = {
     "website-software-development",
     "digital-marketing-seo",
   ],
-  metaTitle: "AI Automation Company in Jaipur | Aanjaneya Technology",
+  metaTitle: "AI Automation, RAG & MLOps | Aanjaneya Technology",
   metaDescription:
-    "Workflow automation and grounded AI from an AI automation company in Jaipur—less manual work, clear handoffs to your team when it matters.",
+    "Applied AI from Jaipur: RAG over private docs, document intelligence, WhatsApp ops bots, evaluation sets, and human override — for India and global buyers.",
+  architecture: [
+    "Sources → chunking / OCR → embeddings → vector store",
+    "Query → retrieval → grounded generation → confidence gate",
+    "Low confidence → human queue · High confidence → answer + citations",
+    "Logs · eval set · access control · rollback",
+  ],
+  offerings: [
+    {
+      name: "RAG assistants",
+      description:
+        "Private Q&A over SOPs, rate cards, and manuals with citations and access control.",
+    },
+    {
+      name: "Document intelligence",
+      description:
+        "Extract structured fields from invoices, IDs, and forms with review when scores drop.",
+    },
+    {
+      name: "WhatsApp ops bots",
+      description:
+        "Qualified capture, routing, and template follow-ups inside Meta policy windows.",
+    },
+    {
+      name: "Workflow automation",
+      description:
+        "CRM, sheets, email, and ERP events chained with retries and owner alerts.",
+    },
+    {
+      name: "Evaluation & guardrails",
+      description:
+        "Golden questions, refusal rules, and dashboards for hallucination and latency.",
+    },
+    {
+      name: "MLOps basics",
+      description:
+        "Versioned prompts/models, monitoring, and a change process your team can run.",
+    },
+  ],
   bodySections: [
     {
-      title: "AI that earns a place on the org chart",
+      title: "Architecture before prompts",
       paragraphs: [
-        "Hype cycles push every board to ask about AI. The useful question is narrower: which repetitive chain of clicks, copies, and callbacks costs you hours every week—and whether a machine can do that part reliably. As an AI automation company in Jaipur, we start in the operations room, not the keynote slide.",
-        "We document triggers, inputs, outputs, and exceptions with the people who live the process. That respect matters for adoption. Staff who help design a workflow will flag when a festival week breaks assumptions; staff who are handed a mystery bot will work around it.",
-        "We are explicit about limits. Generative models summarise and draft; they do not replace licensed judgement in medicine, law, or safety-critical manufacturing without human review. We match technique to risk: rules and APIs where outcomes must be exact, retrieval-augmented assistants where answers should cite internal policy, classic OCR where layout is stable.",
+        "Most failed AI pilots start with a chatbot demo and no data boundary. We start with sources, access, and the decision the system is allowed to make. Retrieval-augmented generation (RAG) is the default for policy and product answers: the model may only speak from retrieved chunks, and every answer can show its source.",
+        "Where the outcome must be exact — prices, inventory, booking slots — we use rules and APIs, not free-form generation. Where layout is stable — invoices, KYC packs — we use OCR and extraction with a human queue below a confidence threshold. Generative drafting is reserved for internal first drafts, not unsupervised customer promises.",
+        "As an AI automation partner working from Jaipur for India and overseas clients, we document triggers, inputs, outputs, and exceptions with the people who live the process. Staff who help design the workflow will flag festival weeks and edge cases; staff handed a mystery bot will work around it.",
       ],
     },
     {
-      title: "Automation across the tools you already pay for",
+      title: "WhatsApp, CRM, and the tools you already pay for",
       paragraphs: [
-        "Many Jaipur businesses already have CRM, accounting, HR, and ticketing tools that do not talk to each other. We favour integrations that IT can inspect—documented credentials, webhooks, version control—over opaque black boxes. When a SaaS platform offers native automation within your licence, we use it before custom code.",
-        "WhatsApp is often the real CRM. We design flows that meet customers where they are while copying structured data into systems finance and leadership need. Templates, opt-in, and session windows are respected so your number stays healthy.",
-        "Shop-floor and back-office automation differ. A production alert may need SMS within minutes; a hiring checklist can wait for email. We tune channels and retries to consequence, not convenience for the implementer.",
+        "In India, WhatsApp is often the real CRM. We design flows that capture structured fields, open a prefilled sales chat, and copy the same brief into the system finance actually opens. Templates, opt-in, and session windows are respected so number quality stays intact.",
+        "Integrations favour credentials IT can rotate, webhooks you can log, and code in a repository you own. If a SaaS licence already includes the automation, we use it before custom code. Custom appears when the exception path is the product.",
+        "Production systems ship with logs: what ran, what failed, what a human overrode. Metrics are hours saved, error rate, and response time — not “AI transformation” slides.",
       ],
     },
     {
-      title: "Governance, measurement, and growth",
+      title: "Evaluation, governance, and expansion",
       paragraphs: [
-        "Every production automation ships with logging: what ran, what failed, what was overridden. Dashboards tie to hours saved, error rates, or response times—not vague efficiency claims. When a metric stalls, we debug process or data before bolting on more AI.",
-        "Expansion is prioritised from a backlog your team owns. Winning automations become templates for similar departments. Failed pilots are retired with lessons captured, not buried.",
-        "Aanjaneya Technology sits alongside our data, web, and transformation practices. When automation needs a new admin screen, a customer portal, or cleaner master data, we pull the right specialists without forcing you to juggle vendors. The aim is calm operations: fewer late nights fixing spreadsheets, more energy for customers and product.",
+        "Before customer-facing launch we run an evaluation set your team helps write: questions that must cite source A, questions that must refuse, and adversarial prompts that try to extract private data. Failing the eval blocks the release.",
+        "Ownership is named. Prompt or model changes go through a short change note. Failed pilots are retired with lessons captured. Successful ones become templates for the next department.",
+        "When automation needs cleaner master data or a new admin screen, our data and software practices join the same engagement lead — one accountable team, not three vendors arguing about the handoff.",
       ],
     },
   ],

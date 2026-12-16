@@ -5,15 +5,15 @@ import { usePathname } from "next/navigation";
 import { FileText, MessageCircle, Phone } from "lucide-react";
 
 import { contactLinks, site } from "@/content/site";
+import { buildWhatsAppBrief, whatsappHref as wa } from "@/lib/whatsapp";
 
 export function MobileCtaBar() {
   const pathname = usePathname();
-  const pageLabel =
-    pathname === "/"
-      ? "homepage"
-      : `${pathname.replace(/^\//, "").replace(/\//g, " › ")} page`;
-  const whatsappHref = contactLinks.whatsappWithMessage(
-    `Hi ${site.shortName}, I'm on your ${pageLabel} and would like a quote.`,
+  const whatsappHref = wa(
+    buildWhatsAppBrief({
+      intent: "Mobile CTA bar",
+      pagePath: pathname,
+    }),
   );
 
   return (

@@ -287,14 +287,18 @@ export const primaryNav = [
   },
   { label: "Global Delivery", href: "/global-delivery" },
   { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const footerNav = {
   company: [
     { label: "About", href: "/about" },
+    { label: "Work / Proof", href: "/work" },
     { label: "Insights", href: "/insights" },
     { label: "Global Delivery", href: "/global-delivery" },
+    { label: "Trust center", href: "/trust" },
+    { label: "Compare", href: "/compare" },
     { label: "Contact", href: "/contact" },
     { label: "Request a Proposal", href: "/get-a-quote" },
     { label: "Free website audit", href: "/free-website-audit" },

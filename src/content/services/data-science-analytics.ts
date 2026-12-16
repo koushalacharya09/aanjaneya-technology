@@ -3,13 +3,13 @@ export const serviceDataScienceAnalytics = {
   name: "Data Science & Analytics",
   shortName: "Data & Analytics",
   primaryKeyword: "data analytics company in Jaipur",
-  eyebrow: "Decisions backed by evidence",
-  headline: "Turn scattered data into decisions you can defend",
-  headlineAccent: "defend",
+  eyebrow: "Data engineering · BI · forecasting · ML",
+  headline: "Pipelines, metrics, and models your Monday meeting can trust",
+  headlineAccent: "trust",
   summary:
-    "Dashboards, models, and data pipelines that answer operational questions—not vanity charts.",
+    "Ingestion, warehouse/BI layers, forecasting, and operational ML — with metric definitions and lineage, not vanity charts.",
   heroSub:
-    "We connect the spreadsheets, apps, and logs you already have, then build analytics your leaders will actually open on Monday morning.",
+    "We join the systems you already run, define KPIs once, and ship dashboards and models that survive a finance argument.",
   whoFor: {
     title: "Who this service is for",
     items: [
@@ -169,32 +169,70 @@ export const serviceDataScienceAnalytics = {
     "website-software-development",
     "digital-marketing-seo",
   ],
-  metaTitle: "Data Analytics Company in Jaipur | Aanjaneya Technology",
+  metaTitle: "Data Engineering, BI & Forecasting | Aanjaneya Technology",
   metaDescription:
-    "Dashboards, pipelines, and forecasting from a data analytics company in Jaipur—metrics your leadership trusts, built on data you already collect.",
+    "Data pipelines, metric definitions, BI dashboards, forecasting and operational ML from Jaipur — for India and global buyers who need numbers they can defend.",
+  architecture: [
+    "Sources (ERP / CRM / sheets / APIs) → ingest + validate",
+    "Staging → modelled layer → metric definitions",
+    "BI dashboards · forecasts · alerts",
+    "Lineage · access · quality monitors",
+  ],
+  offerings: [
+    {
+      name: "Metric design",
+      description:
+        "One definition of revenue, lead, or fulfilment — owned by a named role.",
+    },
+    {
+      name: "Data pipelines",
+      description:
+        "Scheduled ETL/ELT with validation, alerts, and documentation IT can run.",
+    },
+    {
+      name: "Business intelligence",
+      description:
+        "Role-based dashboards in Power BI, Looker Studio, Metabase, or similar.",
+    },
+    {
+      name: "Forecasting",
+      description:
+        "Demand and capacity scenarios with error bands and override rules.",
+    },
+    {
+      name: "Operational ML",
+      description:
+        "Scoring and anomaly flags that open a ticket — not a slide deck.",
+    },
+    {
+      name: "Lineage & quality",
+      description:
+        "Know where a number came from and when a feed went stale.",
+    },
+  ],
   bodySections: [
     {
-      title: "Analytics starts with the decision, not the database",
+      title: "Decide the decision before the stack",
       paragraphs: [
-        "Leaders contact a data analytics company in Jaipur when frustration peaks: two departments show different revenue numbers, inventory planning ignores festivals, or marketing cannot prove which channel feeds the showroom. The instinct is to buy software. We slow that impulse and ask which decision hurts most if it stays wrong for another quarter.",
-        "That question shapes everything—grain of data, refresh cadence, and who owns the definition of active customer or fulfilled order. We facilitate working sessions so finance, operations, and sales agree on terms before charts exist. Arguments after go-live usually mean definitions were never settled, not that the chart colour was wrong.",
-        "We are pragmatic about maturity. A mid-size manufacturer may need production downtime and dispatch reliability before customer lifetime value. A coaching institute may need batch fill and fee ageing before sophisticated attribution. Roadmaps respect cash flow and team bandwidth, not vendor upsell curves.",
+        "Leaders call when two departments disagree on revenue, inventory ignores festivals, or marketing cannot prove which channel feeds the showroom. Buying a BI licence first usually fails. We ask which decision hurts most if it stays wrong for another quarter — that sets grain, refresh cadence, and ownership of definitions.",
+        "Finance, ops, and sales agree terms before charts exist. Arguments after go-live almost always mean definitions were never settled. We write those definitions into the warehouse layer and the dashboard, so the Monday meeting stops becoming a formatting contest.",
+        "Maturity is honest. A manufacturer may need downtime and dispatch reliability before lifetime value. A coaching institute may need batch fill and fee ageing before attribution. Roadmaps respect cash and bandwidth, not vendor upsell curves.",
       ],
     },
     {
-      title: "From fragmented sources to a trustworthy single view",
+      title: "Pipelines you can operate",
       paragraphs: [
-        "Jaipur businesses often run a mix of cloud SaaS, on-prem ERP, WhatsApp-led sales, and conscientious Excel heroes. We map those flows honestly, identify where IDs break, and propose integration patterns that your IT vendor or internal admin can sustain. Fancy real-time stacks are not mandatory when nightly refresh answers the operational question.",
-        "Data quality work is unglamorous and essential. We profile nulls, duplicates, and unit mismatches, then fix at source where possible. Alerts fire when a feed stops or row counts diverge from expectation. Leaders should know when numbers are provisional, not discover it in a board meeting.",
-        "Dashboards are designed for roles. A plant head needs exceptions and trends on a phone screen. A director needs consolidated margin with drill-down. We avoid dumping forty charts on one page. Each visual should answer one question quickly—or it does not ship.",
+        "Indian mid-market stacks mix cloud SaaS, on-prem ERP, WhatsApp-led sales, and Excel. We map ID breaks and propose patterns your admin can sustain. Nightly refresh is fine when that answers the operational question; real-time is a cost you justify.",
+        "Quality work is unglamorous and required: nulls, duplicates, unit mismatches, feed alerts. Leaders should know when numbers are provisional. Dashboards are role-shaped — exceptions on a phone for the plant head, consolidated margin with drill-down for the director. Forty charts on one page do not ship.",
+        "Lineage is part of delivery. If someone asks “where did this number come from?”, the answer is a documented path, not a tribal memory.",
       ],
     },
     {
-      title: "Science where it helps, simplicity where it wins",
+      title: "Models that close the loop",
       paragraphs: [
-        "Forecasting, segmentation, and anomaly detection earn their place when historical data is long enough and decisions are large enough to justify modelling cost. We explain assumptions in plain language and show error bands so you know when to trust the model and when to override it with judgement.",
-        "We coordinate with AI and automation colleagues when predictions should trigger workflows—reorder points, lead scoring, maintenance tickets—rather than sitting in a slide. Analytics becomes operational when it closes the loop to action.",
-        "Based in Jaipur, Aanjaneya Technology pairs technical delivery with onsite workshops when you want them. We respect that your team may be new to self-serve BI; patience and repetition beat a one-hour handoff. The outcome is confidence: when someone quotes a number in a meeting, others nod instead of reaching for another file.",
+        "Forecasting, segmentation, and anomaly detection earn a place when history is long enough and the decision is large enough. We show error bands and when to override with judgement. Predictions that only live in slides are incomplete — reorder points, lead scores, and maintenance tickets are the point.",
+        "We coordinate with our AI practice when a score should trigger a WhatsApp or CRM workflow. Analytics becomes operational when it changes what happens on Tuesday afternoon.",
+        "Delivery is from Jaipur with IST reviews for India and scheduled overlap for global buyers. Enablement is part of the job: naming, training, and a handoff your analyst can continue without us in the room every week.",
       ],
     },
   ],

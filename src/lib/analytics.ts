@@ -4,6 +4,8 @@ type EventName =
   | "form_submit"
   | "call_click"
   | "whatsapp_click"
+  | "whatsapp_cta_click"
+  | "whatsapp_float_click"
   | "quote_step_complete";
 
 declare global {

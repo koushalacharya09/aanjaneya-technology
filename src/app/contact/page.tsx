@@ -1,3 +1,4 @@
+import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { LeadForm } from "@/components/forms/lead-form";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -21,9 +22,12 @@ export default function ContactPage() {
             Book a consultation.
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-muted-dark">
-            Call, WhatsApp, or send a short brief. We’ll reply with clear
-            questions—not a generic pitch deck.
+            Call, WhatsApp, or send a short brief. Mon–Sat 10:00–19:00 IST we aim
+            to reply on WhatsApp within 15 minutes.
           </p>
+          <div className="mt-8">
+            <WhatsAppCta intent="Contact page" showSla />
+          </div>
         </Container>
       </section>
       <section className="section-paper section-y">

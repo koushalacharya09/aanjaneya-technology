@@ -48,8 +48,9 @@ export default function ThankYouPage() {
         </motion.div>
         <h1 className="mt-8 text-h1 text-ink">Thank you — we received it.</h1>
         <p className="mt-4 text-body-lg text-muted">
-          Your enquiry is with the Aanjaneya Technology team. For the fastest
-          sales follow-up, continue on WhatsApp ({site.phoneDisplay}).
+          Your enquiry is with the Aanjaneya Technology team. Continue on WhatsApp
+          ({site.phoneDisplay}) with your brief already filled. Mon–Sat 10:00–19:00
+          IST we aim to reply within 15 minutes.
         </p>
         <div className="mt-10 text-left">
           <h2 className="text-h3 text-ink">What happens next</h2>

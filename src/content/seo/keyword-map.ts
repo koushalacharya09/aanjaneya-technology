@@ -25,10 +25,22 @@ export const keywordMap = {
       "Digital systems for jewellery, textiles, education, healthcare, manufacturing, retail and other sectors—built for how those businesses sell.",
   },
   work: {
-    primary: "software development portfolio India",
-    title: "Work | Aanjaneya Technology",
+    primary: "software development case studies India",
+    title: "Work & Proof | Aanjaneya Technology",
     description:
-      "Client case studies are published only with permission. This page is not indexed until approved projects are live.",
+      "Anonymized case studies with defended metrics. Named clients publish only with written permission.",
+  },
+  trust: {
+    primary: "software vendor NDA IP security India",
+    title: "Trust Center | NDA, IP, Access | Aanjaneya Technology",
+    description:
+      "How Aanjaneya Technology handles NDAs, IP assignment, least-privilege access, and WhatsApp response targets.",
+  },
+  compare: {
+    primary: "offshore development vs agency vs MNC India",
+    title: "Compare: Freelancer vs Agency vs Aanjaneya vs MNC",
+    description:
+      "When to hire a freelancer, a template agency, Aanjaneya Technology, or a large MNC — by fit and risk.",
   },
   contact: {
     primary: "book a technology consultation India",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
+import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { LeadForm } from "@/components/forms/lead-form";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -13,7 +14,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { industries as industryNav } from "@/content/site";
 import { allServices, getService } from "@/content/services";
 import { keywordMap } from "@/content/seo/keyword-map";
-import { contactLinks, site } from "@/content/site";
+import { site } from "@/content/site";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -95,24 +96,60 @@ export default async function ServicePage({ params }: Props) {
           <p className="mt-5 max-w-2xl text-body-lg text-muted-dark">
             {service.heroSub}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-start gap-3">
             <Button asChild variant="primary" size="lg">
               <Link href={site.primaryCta.href}>{site.primaryCta.label}</Link>
             </Button>
-            <Button asChild variant="whatsapp" size="lg">
-              <a
-                href={contactLinks.whatsappWithMessage(
-                  `Hi — I'm interested in ${service.name}.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp us
-              </a>
-            </Button>
+            <WhatsAppCta
+              intent={`Service: ${service.name}`}
+              service={service.name}
+              variant="whatsapp"
+              showSla
+            />
           </div>
         </Container>
       </section>
+
+      {"offerings" in service && Array.isArray(service.offerings) ? (
+        <section className="section-paper border-b border-border section-y">
+          <Container>
+            <SectionHeader
+              title="Capability map"
+              description="What we actually build — not a synonym list for AI."
+            />
+            <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              {service.offerings.map((item) => (
+                <article key={item.name} className="bg-paper p-6">
+                  <h2 className="text-h4 text-ink">{item.name}</h2>
+                  <p className="mt-2 text-sm text-muted">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
+      {"architecture" in service && Array.isArray(service.architecture) ? (
+        <section className="bg-void text-white section-y">
+          <Container>
+            <p className="eyebrow text-saffron">Architecture</p>
+            <h2 className="mt-4 text-h2 text-white">How the system is wired</h2>
+            <ol className="mt-10 space-y-4">
+              {service.architecture.map((step, index) => (
+                <li
+                  key={step}
+                  className="grid grid-cols-[3rem_1fr] gap-4 border-t border-white/15 pt-4"
+                >
+                  <span className="font-mono text-sm text-saffron">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-body-lg text-white/85">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </Container>
+        </section>
+      ) : null}
 
       <section className="section-paper section-y">
         <Container>
