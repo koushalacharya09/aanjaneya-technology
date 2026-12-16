@@ -6,7 +6,7 @@ export const industryStartups = {
   eyebrow: "Founders & growing product teams",
   headline: "Web products for startups—from credible MVP sites to scale-ready foundations",
   heroSub:
-    "Investors, early customers, and recruits judge your startup in seconds on your domain. We help Jaipur founders and growing enterprises ship focused web experiences, internal tools, and growth loops without betting everything on the wrong stack.",
+    "Investors, early customers, and recruits judge your startup in seconds on your domain. We help Jaipur companies and growing enterprises ship focused web experiences, internal tools, and growth loops without betting everything on the wrong stack.",
   summary:
     "Startup life in Jaipur—and India broadly—means proving traction before runway runs out. Founders need landing pages that explain the problem clearly, product demos that do not embarrass on mobile, and sometimes lightweight portals or dashboards that replace spreadsheets. Enterprises spin up new divisions with similar urgency but heavier compliance. Aanjaneya Technology partners as a technical co-pilot: discovery that challenges scope creep, MVPs with migration paths, and honest conversations about when custom beats no-code. We cover marketing sites, authenticated web apps, API-backed prototypes, analytics instrumentation, and selective AI when it reduces real operational cost—not for pitch decks alone. Our team is based in Jaipur, comfortable with hybrid collaboration across time zones, and aligned to business outcomes: signups, qualified leads, retained users, or internal hours saved. We build what you can demo truthfully next Monday—metrics and logos that match reality.",
   challenges: {
@@ -45,7 +45,7 @@ export const industryStartups = {
       {
         name: "Positioning website",
         description:
-          "Clear problem-solution story, pricing or waitlist capture, founder credibility, and blog or changelog hooks.",
+          "Clear problem-solution story, pricing or waitlist capture, company credibility, and blog or changelog hooks.",
       },
       {
         name: "Product web application",
@@ -105,7 +105,7 @@ export const industryStartups = {
     ],
   },
   process: {
-    title: "How we ship with founders",
+    title: "How we ship with leadership teams",
     steps: [
       {
         title: "Problem and constraint framing",
@@ -154,12 +154,12 @@ export const industryStartups = {
     {
       question: "Are you suitable for enterprise innovation teams?",
       answer:
-        "Yes. We run stakeholder workshops, comply with review gates, and document for internal IT—pace may differ from two-founder startups.",
+        "Yes. We run stakeholder workshops, comply with review gates, and document for internal IT—pace may differ from a two-person startup.",
     },
     {
       question: "Do you work only with Jaipur startups?",
       answer:
-        "We are based in Jaipur but collaborate with founders wherever they operate, using async tools and scheduled overlap hours.",
+        "We are based in Jaipur but collaborate with leadership teams wherever they operate, using async tools and scheduled overlap hours.",
     },
   ],
   relatedServices: [
@@ -191,7 +191,7 @@ export const industryStartups = {
     {
       title: "Aanjaneya Technology as your Jaipur base camp",
       paragraphs: [
-        "Rajasthan’s startup ecosystem is growing alongside traditional industries. We advise founders sitting in coworking spaces on MI Road and enterprises testing digital units from corporate HQs. Geography is not a barrier—clarity is.",
+        "Rajasthan’s startup ecosystem is growing alongside traditional industries. We advise teams sitting in coworking spaces on MI Road and enterprises testing digital units from corporate HQs. Geography is not a barrier—clarity is.",
         "If you need a credible site before demo day, a product slice for pilot customers, or help untangling an inherited vendor codebase, start with an honest roadmap conversation. We will tell you what to defer as plainly as what to build now.",
       ],
     },

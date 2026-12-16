@@ -16,9 +16,9 @@ export default function GetAQuotePage() {
     <>
       <section className="section-ink relative py-16 md:py-20">
         <Container className="relative z-10">
-          <p className="eyebrow">Get a quote · Jaipur</p>
+          <p className="eyebrow">Proposal</p>
           <h1 className="mt-4 max-w-3xl text-h1 text-white">
-            Get a quote for website & digital work in Jaipur.
+            Request a proposal.
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-muted-dark">
             Four short steps. We reply with clarifying questions and a practical

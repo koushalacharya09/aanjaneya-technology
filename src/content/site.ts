@@ -2,12 +2,16 @@ export const site = {
   name: "Aanjaneya Technology",
   shortName: "Aanjaneya",
   legalName: "Aanjaneya Technology",
-  tagline: "Digital presence that earns trust—and enquiries.",
+  tagline:
+    "Jaipur-headquartered technology partner for businesses across India and worldwide.",
   supportingLine:
-    "Websites, software and growth systems for Jaipur businesses that want to look as serious online as they are offline.",
+    "Websites, software, AI and data solutions — built in Jaipur, delivered across India and globally.",
   description:
-    "Aanjaneya Technology helps jewellery, education, healthcare, retail and manufacturing businesses in Jaipur get found, convert enquiries, and run clearer digital systems.",
-  locationLine: "Based in Jaipur, Rajasthan · Serving clients across India.",
+    "Aanjaneya Technology engineers websites, software, AI and data systems from Jaipur for companies across India and international markets.",
+  locationLine:
+    "Jaipur (HQ) · Serving Delhi NCR, Bengaluru, Mumbai, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad · Global clients",
+  officesLine:
+    "Jaipur (HQ) · Serving Delhi NCR, Bengaluru, Mumbai, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad · Global clients",
   phoneDisplay: "+91 8209679146",
   phoneE164: "+918209679146",
   whatsappNumber: "918209679146",
@@ -42,9 +46,10 @@ export const site = {
     facebook: "",
     x: "",
   },
-  /** Single primary close CTA — use everywhere */
-  primaryCta: { label: "Get a quote", href: "/get-a-quote" },
-  secondaryCta: { label: "WhatsApp us", href: "whatsapp" as const },
+  /** Primary close — consultation. Proposal is a separate path. */
+  primaryCta: { label: "Book a Consultation", href: "/contact" },
+  proposalCta: { label: "Request a Proposal", href: "/get-a-quote" },
+  secondaryCta: { label: "Request a Proposal", href: "/get-a-quote" },
 } as const;
 
 export const contactLinks = {
@@ -80,7 +85,7 @@ export const services = [
     slug: "digital-marketing-seo",
     name: "Digital Marketing & SEO",
     summary:
-      "Get found by the right customers in Jaipur, Rajasthan, and beyond.",
+      "Search, content and measurement for companies selling in India and abroad.",
     deliverables: [
       "Technical & local SEO",
       "Content & landing pages",
@@ -219,6 +224,39 @@ export const priorityIndustries = industries.filter((i) => i.priority);
 export type ServiceSlug = (typeof services)[number]["slug"];
 export type IndustrySlug = (typeof industries)[number]["slug"];
 
+export const insightLinks = [
+  {
+    slug: "website-development-cost-india-2026",
+    label: "Website development cost in India, 2026",
+    description: "Ranges, exclusions and how to compare quotes.",
+  },
+  {
+    slug: "hiring-offshore-development-partner-india",
+    label: "Hiring an offshore development partner in India",
+    description: "Overlap, IP, commercials and what to test first.",
+  },
+  {
+    slug: "ai-automation-for-smes",
+    label: "AI automation for SMEs",
+    description: "Where automation pays, and where it does not.",
+  },
+  {
+    slug: "scoping-a-software-project",
+    label: "How to scope a software project",
+    description: "Decisions that keep a build estimable.",
+  },
+  {
+    slug: "seo-for-multi-city-companies-india",
+    label: "SEO for multi-city companies in India",
+    description: "One site, several cities, no doorway pages.",
+  },
+  {
+    slug: "what-global-buyers-should-expect",
+    label: "What global buyers should expect",
+    description: "Cadence, timezones and handoff from a Jaipur team.",
+  },
+] as const;
+
 export const primaryNav = [
   {
     label: "Services",
@@ -238,7 +276,16 @@ export const primaryNav = [
       description: industry.hoverSolution,
     })),
   },
-  { label: "Work", href: "/work" },
+  {
+    label: "Insights",
+    href: "/insights",
+    children: insightLinks.map((article) => ({
+      label: article.label,
+      href: `/insights/${article.slug}`,
+      description: article.description,
+    })),
+  },
+  { label: "Global Delivery", href: "/global-delivery" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -246,9 +293,10 @@ export const primaryNav = [
 export const footerNav = {
   company: [
     { label: "About", href: "/about" },
-    { label: "Work", href: "/work" },
+    { label: "Insights", href: "/insights" },
+    { label: "Global Delivery", href: "/global-delivery" },
     { label: "Contact", href: "/contact" },
-    { label: "Get a quote", href: "/get-a-quote" },
+    { label: "Request a Proposal", href: "/get-a-quote" },
     { label: "Free website audit", href: "/free-website-audit" },
   ],
   legal: [

@@ -39,6 +39,10 @@ export function createMetadata({
     description,
     alternates: {
       canonical: url,
+      languages: {
+        "en-IN": url,
+        "x-default": url,
+      },
     },
     openGraph: {
       type: "website",

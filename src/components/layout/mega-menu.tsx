@@ -5,8 +5,8 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, ScanSearch } from "lucide-react";
 
-import { industryIcons, serviceIcons } from "@/components/layout/nav-icons";
-import { industries, primaryNav, services } from "@/content/site";
+import { serviceIcons } from "@/components/layout/nav-icons";
+import { primaryNav, services } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 type MegaMenuProps = {
@@ -58,6 +58,7 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
           }
 
           const isServices = item.label === "Services";
+          const isInsights = item.label === "Insights";
 
           return (
             <NavigationMenu.Item key={item.href} value={item.label}>
@@ -77,7 +78,7 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
                   transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
                     "overflow-hidden rounded-2xl border border-border bg-white shadow-lift",
-                    isServices ? "w-[44rem]" : "w-[28rem]",
+                    isServices ? "w-[44rem]" : isInsights ? "w-[40rem]" : "w-[28rem]",
                   )}
                 >
                     <div className="border-b border-border bg-paper px-5 py-3.5">
@@ -145,34 +146,32 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
                         </div>
                       </div>
                     ) : (
-                      <ul className="grid grid-cols-2 gap-1 p-3">
-                        {industries.map((industry, index) => {
-                          const Icon = industryIcons[industry.slug];
-                          return (
-                            <motion.li
-                              key={industry.slug}
-                              custom={index}
-                              initial={reduceMotion ? false : "hidden"}
-                              animate="show"
-                              variants={reduceMotion ? undefined : itemMotion}
-                            >
-                              <NavigationMenu.Link asChild>
-                                <Link
-                                  href={`/industries/${industry.slug}`}
-                                  className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-elevated"
-                                >
-                                  <Icon
-                                    className="mt-0.5 size-4 shrink-0 text-saffron"
-                                    aria-hidden
-                                  />
-                                  <span className="text-sm font-medium text-ink">
-                                    {industry.name}
+                      <ul className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-2">
+                        {item.children.map((child, index) => (
+                          <motion.li
+                            key={child.href}
+                            custom={index}
+                            initial={reduceMotion ? false : "hidden"}
+                            animate="show"
+                            variants={reduceMotion ? undefined : itemMotion}
+                          >
+                            <NavigationMenu.Link asChild>
+                              <Link
+                                href={child.href}
+                                className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-elevated"
+                              >
+                                <span className="block text-sm font-medium text-ink">
+                                  {child.label}
+                                </span>
+                                {"description" in child && child.description ? (
+                                  <span className="mt-1 block text-xs leading-relaxed text-muted">
+                                    {child.description}
                                   </span>
-                                </Link>
-                              </NavigationMenu.Link>
-                            </motion.li>
-                          );
-                        })}
+                                ) : null}
+                              </Link>
+                            </NavigationMenu.Link>
+                          </motion.li>
+                        ))}
                       </ul>
                     )}
                 </motion.div>

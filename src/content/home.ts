@@ -1,209 +1,106 @@
-import { industries, priorityIndustries, services, site } from "@/content/site";
-import {
-  buildLandingSlug,
-  featuredLocationAreas,
-} from "@/content/locations";
-import { media, type MediaAsset } from "@/content/media";
+import { priorityIndustries, services, site, techStackGroups } from "@/content/site";
+import { insights } from "@/content/insights/articles";
 
 export const homeHero = {
-  brand: site.name,
-  eyebrow: "IT company · Website & digital partner in Jaipur",
-  headline: "Websites, SEO & software that bring Jaipur businesses real enquiries.",
-  sub: "Your customers judge you online before they ever meet you. We build presence, SEO and digital systems so that first impression earns trust—and turns visits into conversations.",
+  eyebrow: site.tagline,
+  headline: "Engineering digital growth for ambitious businesses.",
+  sub: site.supportingLine,
   primaryCta: site.primaryCta,
-  secondaryCta: { label: "Call now", href: "tel:+918209679146" },
-  image: media.hero,
+  secondaryCta: site.proposalCta,
 } as const;
-
-export const homeProblems = {
-  eyebrow: "Where trust breaks",
-  title: "Four gaps that quietly cost enquiries",
-  items: [
-    {
-      problem: "Customers can’t find you",
-      solution: "Search, maps and pages that put you in front of the right people.",
-      image: media.problemFind,
-    },
-    {
-      problem: "The site doesn’t feel trustworthy",
-      solution: "Clear design, mobile clarity and proof that you’re serious.",
-      image: media.problemTrust,
-    },
-    {
-      problem: "Enquiries die in chat",
-      solution: "Capture, routing and follow-up your team can actually run.",
-      image: media.problemEnquiry,
-    },
-    {
-      problem: "Too much manual work",
-      solution: "Automation on the steps that slow every day.",
-      image: media.problemManual,
-    },
-  ],
-} as const;
-
-export const homeObjections = {
-  eyebrow: "Straight answers",
-  title: "What buyers ask before they enquire",
-  items: [
-    {
-      q: "What does a typical website cost?",
-      a: "Many focused website engagements start around ₹25k–₹2L depending on scope. Software and retainers vary. We clarify before quoting.",
-    },
-    {
-      q: "How long until we launch?",
-      a: "A focused marketing site often takes a few weeks once content and feedback move. Custom software takes longer—we propose a timeline after discovery.",
-    },
-    {
-      q: "Who owns the code and site?",
-      a: "You do—on final payment and handoff, unless a third-party licence says otherwise.",
-    },
-  ],
-} as const;
-
-const serviceImages = [
-  media.serviceWeb,
-  media.serviceMarketing,
-  media.serviceData,
-  media.serviceAi,
-  media.serviceBrand,
-  media.serviceTransform,
-] as const;
 
 export const homeServices = {
   eyebrow: "Capabilities",
-  title: "Six disciplines. One accountable partner.",
-  description:
-    "Start with presence and conversion—then extend into software, data, AI, branding or transformation when the business needs it.",
-  items: services.map((service, index) => ({
-    ...service,
-    image: serviceImages[index]!,
-  })),
+  title: "Six capabilities. One engagement lead.",
+  items: services,
 } as const;
-
-const industryImageMap: Record<string, MediaAsset> = {
-  jewellery: media.industryJewellery,
-  "textiles-exports": media.industryTextiles,
-  "schools-colleges": media.industrySchools,
-  "coaching-institutes": media.industryCoaching,
-  healthcare: media.industryHealthcare,
-  hospitality: media.industryHospitality,
-  manufacturing: media.industryManufacturing,
-  "real-estate": media.industryRealEstate,
-  "temples-religious-trusts": media.industryTemple,
-  "retail-local-business": media.industryRetail,
-  "professional-services": media.why,
-  "logistics-ecommerce": media.industryLogistics,
-  startups: media.industryStartup,
-};
 
 export const homeIndustries = {
-  eyebrow: "Focus industries",
-  title: "Where we go deep first",
-  description:
-    "Jewellery, textiles, education, healthcare, manufacturing and retail in Jaipur—plus more verticals when the fit is clear.",
-  featured: priorityIndustries.slice(0, 6).map((industry) => ({
-    ...industry,
-    image: industryImageMap[industry.slug] ?? media.industryRetail,
-  })),
-  allCount: industries.length,
+  eyebrow: "Industries",
+  title: "Where the work repeats, we go deeper.",
+  items: priorityIndustries.slice(0, 6),
 } as const;
 
-export const homeFounderStrip = {
-  eyebrow: "Leadership",
-  name: "Koushal Acharya",
-  role: "Founder",
-  line: "Building Aanjaneya so Jaipur businesses get found online and turn visits into real enquiries.",
-  href: "/about",
-} as const;
-
-export const homeAreas = {
-  eyebrow: "Serving Jaipur",
-  title: "Website & SEO for your locality",
-  description:
-    "Local pages for Malviya Nagar, Vaishali Nagar, C-Scheme, Mansarovar, Sitapura, MI Road and more—built for Jaipur search intent with unique substance.",
-  items: featuredLocationAreas.map((area) => ({
-    name: area.name,
-    pincode: area.pincode,
-    websiteHref: `/${buildLandingSlug("website", area.slug)}`,
-    seoHref: `/${buildLandingSlug("seo", area.slug)}`,
-  })),
+export const homeDelivery = {
+  eyebrow: "Global delivery",
+  title: "Three ways to engage. One clock you can plan against.",
+  models: [
+    {
+      title: "Fixed scope",
+      description: "A bounded release, a date, and a price. Changes are written and priced.",
+    },
+    {
+      title: "Dedicated team",
+      description: "A named pod and a backlog you reorder. You supply a product owner.",
+    },
+    {
+      title: "Retainer",
+      description: "Monthly capacity for a live site or system, with a named owner.",
+    },
+  ],
+  timezones:
+    "IST is the working day. UK and EU overlap our afternoon. US East overlaps a scheduled evening review. Middle East hours sit inside the IST day.",
 } as const;
 
 export const homeProcess = {
   eyebrow: "How we work",
-  title: "Discover → Plan → Build → Launch → Grow",
-  image: media.process,
+  title: "Discover. Plan. Build. Launch. Grow.",
   steps: [
-    { number: "01", title: "Discover", description: "Where trust is earned—and where it leaks." },
-    { number: "02", title: "Plan", description: "Priorities, scope and honest trade-offs." },
-    { number: "03", title: "Build", description: "Reviewable stages you can feel." },
-    { number: "04", title: "Launch", description: "QA, handoff and day-one readiness." },
-    { number: "05", title: "Grow", description: "Measure, refine and expand what works." },
+    { number: "01", title: "Discover", description: "The problem, the user, and whether we should take it." },
+    { number: "02", title: "Plan", description: "Scope, non-goals, timeline, and price in one document." },
+    { number: "03", title: "Build", description: "Staging URL, weekly note, one approver." },
+    { number: "04", title: "Launch", description: "Production, access in your name, a short hypercare window." },
+    { number: "05", title: "Grow", description: "Measure enquiries or the workflow. Change what the numbers support." },
   ],
 } as const;
 
-export const homeWhy = {
-  eyebrow: "Why Aanjaneya",
-  title: "Local partnership. Consulting discipline.",
-  points: [
-    {
-      title: "Business before technology",
-      description: "We start with the problem, not a product pitch.",
-    },
-    {
-      title: "Transparent scope",
-      description: "Clear timelines, honest trade-offs and deliverables you can defend.",
-    },
-    {
-      title: "Jaipur base, national bar",
-      description: "Local partnership with serious delivery standards.",
-    },
-    {
-      title: "You own the work",
-      description: "Handoff includes access, docs and next steps—not silence.",
-    },
-  ],
+export const homeStack = {
+  eyebrow: "Technology",
+  title: "A stack we can operate.",
+  groups: techStackGroups,
 } as const;
 
-export const homeAudit = {
-  eyebrow: "Free assessment",
-  title: "Does your website earn trust—or quietly lose it?",
-  description:
-    "Share your URL. We review clarity, mobile experience, speed signals and conversion basics—then send practical next steps.",
-  image: media.audit,
+export const homeInsights = {
+  eyebrow: "Insights",
+  title: "Notes for buyers who want a number and a boundary.",
+  items: insights.slice(0, 3),
 } as const;
 
 export const homeFaq = {
   eyebrow: "FAQ",
-  title: "More detail if you need it",
+  title: "Before you book.",
   items: [
     {
-      question: "Do you guarantee SEO rankings?",
+      question: "Where is the team based?",
       answer:
-        "No. Meaningful SEO usually takes months. We focus on durable technical, content and local improvements with honest reporting.",
+        "Jaipur is the headquarters. We deliver remotely across India and to clients in the UK, EU, US and Middle East, with a scheduled timezone overlap.",
     },
     {
-      question: "Do you offer maintenance after launch?",
+      question: "What does a website cost?",
       answer:
-        "Yes—updates, monitoring, content changes and iterative improvements so the work keeps earning its keep.",
+        "A focused marketing site is often in the ₹1.5–6 lakh band when scope and content are clear. Software is priced per module. We confirm the band before a proposal.",
     },
     {
-      question: "Do you work outside Jaipur?",
+      question: "Who owns the work?",
       answer:
-        "Yes. Based in Jaipur, serving businesses everywhere. Most collaboration is online; on-site when needed.",
+        "You do, on the terms in the statement of work, after the related invoices are paid. Third-party licences stay under their own terms.",
+    },
+    {
+      question: "Do you publish client logos?",
+      answer:
+        "Only with permission, and only when we can discuss the work. Until then, this site does not show logos, testimonials or performance claims.",
     },
     {
       question: "How do we start?",
       answer:
-        "Get a quote, request a free website audit, call or WhatsApp. We reply with clear next steps.",
+        "Book a consultation, or request a proposal if you already know the outcome and the date.",
     },
   ],
 } as const;
 
 export const homeContact = {
-  eyebrow: "Start a conversation",
-  title: "Get a free consultation for your business.",
+  eyebrow: "Consultation",
+  title: "Book a consultation.",
   description:
-    "Share a few details. We reply with clarifying questions and a sensible next step. Prefer voice? Call or WhatsApp.",
+    "Tell us the outcome and the date you care about. We reply with questions or a refusal—not a generic deck.",
 } as const;

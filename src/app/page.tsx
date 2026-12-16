@@ -1,30 +1,24 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
+import { AbstractField } from "@/components/home/abstract-field";
 import { LeadForm } from "@/components/forms/lead-form";
-import { SiteImage } from "@/components/media/site-image";
 import { KineticHeadline } from "@/components/motion/kinetic-text";
-import { MagneticTilt } from "@/components/motion/magnetic-tilt";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { Input } from "@/components/ui/input";
-import { SectionHeader } from "@/components/ui/section-header";
 import {
-  homeAudit,
   homeContact,
+  homeDelivery,
   homeFaq,
-  homeFounderStrip,
   homeHero,
   homeIndustries,
-  homeObjections,
-  homeProblems,
+  homeInsights,
   homeProcess,
   homeServices,
-  homeWhy,
+  homeStack,
 } from "@/content/home";
 import { keywordMap } from "@/content/seo/keyword-map";
-import { contactLinks, site } from "@/content/site";
 import { createMetadata } from "@/lib/seo";
 import {
   faqSchema,
@@ -40,11 +34,6 @@ export const metadata = createMetadata({
   path: "/",
 });
 
-const mergedFaq = [
-  ...homeObjections.items.map((i) => ({ question: i.q, answer: i.a })),
-  ...homeFaq.items,
-] as const;
-
 export default function HomePage() {
   return (
     <>
@@ -53,282 +42,181 @@ export default function HomePage() {
           organizationSchema(),
           localBusinessSchema(),
           websiteSchema(),
-          faqSchema([...mergedFaq]),
+          faqSchema(homeFaq.items),
         ]}
       />
 
-      {/* 1. Hero */}
-      <section className="relative isolate min-h-[100svh] overflow-hidden bg-void text-white">
-        <SiteImage
-          src={homeHero.image.src}
-          alt={homeHero.image.alt}
-          priority
-          kenBurns
-          overlay="ink-left"
-          sizes="100vw"
-          className="absolute inset-0"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-transparent to-void/45" />
-
-        <Container className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-[calc(var(--header-height)+3rem)] md:pb-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-saffron">{homeHero.eyebrow}</p>
-            <p className="mt-6 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-[0.04em] text-saffron">
-              {homeHero.brand}
-            </p>
-            <div className="mt-4">
+      <section className="relative isolate min-h-[100svh] bg-void text-white">
+        <div className="grid min-h-[100svh] lg:grid-cols-12">
+          <Container className="relative z-10 flex flex-col justify-end pb-16 pt-[calc(var(--header-height)+3rem)] lg:col-span-7 lg:max-w-none">
+            <p className="max-w-xl text-sm text-white/70">{homeHero.eyebrow}</p>
+            <div className="mt-6">
               <KineticHeadline text={homeHero.headline} className="text-white" />
             </div>
-            <p className="mt-7 max-w-xl text-body-lg text-white/75">{homeHero.sub}</p>
+            <p className="mt-8 max-w-xl text-body-lg text-white/75">{homeHero.sub}</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild variant="primary" size="lg" className="group">
+              <Button asChild variant="primary" size="lg">
                 <Link href={homeHero.primaryCta.href}>
                   {homeHero.primaryCta.label}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="size-4" />
                 </Link>
               </Button>
               <Button asChild variant="outlineDark" size="lg">
-                <a href={homeHero.secondaryCta.href}>{homeHero.secondaryCta.label}</a>
+                <Link href={homeHero.secondaryCta.href}>{homeHero.secondaryCta.label}</Link>
               </Button>
             </div>
+          </Container>
+          <div className="relative hidden min-h-[40vh] lg:col-span-5 lg:block">
+            <AbstractField className="absolute inset-0 h-full w-full" />
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Founder strip */}
-      <section className="border-b border-border bg-void text-white">
-        <Container className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="eyebrow text-saffron">{homeFounderStrip.eyebrow}</p>
-            <p className="mt-2 text-h4 text-white">
-              {homeFounderStrip.name}
-              <span className="ml-2 text-base font-medium text-saffron">
-                {homeFounderStrip.role}
-              </span>
-            </p>
-            <p className="mt-2 max-w-xl text-sm text-white/65">{homeFounderStrip.line}</p>
-          </div>
-          <Button asChild variant="outlineDark" size="lg">
-            <Link href={homeFounderStrip.href}>
-              About the founder
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </Container>
-      </section>
-
-      {/* 2. Problems */}
       <section className="section-paper section-y">
         <Container>
           <Reveal>
-            <SectionHeader eyebrow={homeProblems.eyebrow} title={homeProblems.title} />
+            <p className="eyebrow">{homeServices.eyebrow}</p>
+            <h2 className="mt-4 max-w-[14ch] text-display text-ink">{homeServices.title}</h2>
           </Reveal>
-          <div className="mt-12 divide-y divide-border border-y border-border">
-            {homeProblems.items.map((item, index) => (
-              <div
-                key={item.problem}
-                className="grid items-center gap-6 py-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10"
-              >
-                <div>
-                  <span className="font-mono text-caption text-saffron">
+          <ol className="mt-16 divide-y divide-border border-y border-border">
+            {homeServices.items.map((service, index) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="grid gap-4 py-8 md:grid-cols-12 md:items-baseline"
+                >
+                  <span className="font-mono text-sm text-saffron md:col-span-1">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 text-h2 text-ink dark:text-white">{item.problem}</h3>
-                  <p className="mt-3 max-w-lg text-body-lg text-muted">{item.solution}</p>
-                </div>
-                <MagneticTilt intensity={10}>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <SiteImage
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="absolute inset-0"
-                    />
-                  </div>
-                </MagneticTilt>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 3. Services */}
-      <section className="section-paper border-t border-border pb-[var(--space-section-y)]">
-        <Container>
-          <Reveal>
-            <SectionHeader
-              eyebrow={homeServices.eyebrow}
-              title={homeServices.title}
-              description={homeServices.description}
-            />
-          </Reveal>
-          <div className="mt-12 divide-y divide-border border-y border-border">
-            {homeServices.items.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className="group grid gap-4 py-6 transition-colors md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-8"
-              >
-                <div className="relative hidden aspect-[4/3] overflow-hidden md:block">
-                  <SiteImage
-                    src={service.image.src}
-                    alt=""
-                    sizes="112px"
-                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="text-h4 text-ink transition-colors group-hover:text-saffron dark:text-white">
-                  {service.name}
-                </h3>
-                <p className="text-sm text-muted">{service.summary}</p>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-saffron md:justify-self-end">
-                  Explore <ArrowUpRight className="size-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. Industries — 6 focus */}
-      <section className="section-paper border-t border-border pb-[var(--space-section-y)]">
-        <Container>
-          <Reveal>
-            <SectionHeader
-              eyebrow={homeIndustries.eyebrow}
-              title={homeIndustries.title}
-              description={homeIndustries.description}
-            />
-          </Reveal>
-          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {homeIndustries.featured.map((industry) => (
-              <li key={industry.slug}>
-                <Link
-                  href={`/industries/${industry.slug}`}
-                  className="group relative block aspect-[3/4] overflow-hidden"
-                >
-                  <SiteImage
-                    src={industry.image.src}
-                    alt={industry.image.alt}
-                    sizes="(max-width: 640px) 100vw, 16vw"
-                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/90 via-void/20 to-transparent" />
-                  <span className="absolute inset-x-0 bottom-0 z-10 p-4 text-sm font-semibold text-white">
-                    {industry.name}
+                  <span className="text-h3 text-ink md:col-span-5">{service.name}</span>
+                  <span className="text-sm text-muted md:col-span-5">{service.summary}</span>
+                  <span className="text-sm font-semibold text-saffron md:col-span-1 md:text-right">
+                    View
                   </span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <Button asChild variant="secondary">
-              <Link href="/industries">
-                See all {homeIndustries.allCount} industries
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      {/* 5. Process */}
-      <section className="relative isolate overflow-hidden section-y">
-        <SiteImage
-          src={homeProcess.image.src}
-          alt={homeProcess.image.alt}
-          sizes="100vw"
-          className="absolute inset-0"
-          overlay="ink-soft"
-        />
-        <div className="absolute inset-0 bg-void/80" />
-        <Container className="relative z-10">
-          <Reveal>
-            <SectionHeader eyebrow={homeProcess.eyebrow} title={homeProcess.title} tone="dark" />
-          </Reveal>
-          <ol className="mt-12 grid gap-6 md:grid-cols-5">
-            {homeProcess.steps.map((step, index) => (
-              <li
-                key={step.number}
-                className={`border-t border-white/15 pt-5 md:border-t-0 md:border-l md:pl-5 md:pt-0 ${
-                  index === 0 ? "md:border-l-0 md:pl-0" : ""
-                }`}
-              >
-                <p className="font-mono text-caption text-saffron">{step.number}</p>
-                <h3 className="mt-3 text-h4 text-white">{step.title}</h3>
-                <p className="mt-2 text-sm text-white/65">{step.description}</p>
               </li>
             ))}
           </ol>
         </Container>
       </section>
 
-      {/* 6. Why us */}
+      <section className="border-t border-border section-y">
+        <Container>
+          <p className="eyebrow">{homeIndustries.eyebrow}</p>
+          <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeIndustries.title}</h2>
+          <ul className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {homeIndustries.items.map((industry) => (
+              <li key={industry.slug} className="bg-paper">
+                <Link href={`/industries/${industry.slug}`} className="block p-8">
+                  <h3 className="text-h4 text-ink">{industry.name}</h3>
+                  <p className="mt-3 text-sm text-muted">{industry.hoverSolution}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/industries" className="mt-8 inline-flex text-sm font-semibold text-saffron">
+            All industries
+          </Link>
+        </Container>
+      </section>
+
+      <section className="bg-void text-white section-y">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-saffron">{homeDelivery.eyebrow}</p>
+            <h2 className="mt-4 text-h1 text-white">{homeDelivery.title}</h2>
+            <p className="mt-6 text-body-lg text-white/70">{homeDelivery.timezones}</p>
+            <Link
+              href="/global-delivery"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-saffron"
+            >
+              Global delivery <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ol className="lg:col-span-7">
+            {homeDelivery.models.map((model, index) => (
+              <li key={model.title} className="border-t border-white/15 py-6">
+                <p className="font-mono text-xs text-saffron">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 text-h3 text-white">{model.title}</h3>
+                <p className="mt-2 max-w-lg text-sm text-white/70">{model.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       <section className="section-paper section-y">
         <Container>
-          <Reveal>
-            <SectionHeader eyebrow={homeWhy.eyebrow} title={homeWhy.title} />
-          </Reveal>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {homeWhy.points.map((point, index) => (
-              <article key={point.title}>
-                <span className="font-mono text-caption text-saffron">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 text-h4 text-ink dark:text-white">{point.title}</h3>
-                <p className="mt-2 text-sm text-muted">{point.description}</p>
-              </article>
+          <p className="eyebrow">{homeProcess.eyebrow}</p>
+          <h2 className="mt-4 max-w-[18ch] text-display text-ink">{homeProcess.title}</h2>
+          <ol className="mt-14 grid gap-10 md:grid-cols-5">
+            {homeProcess.steps.map((step) => (
+              <li key={step.number}>
+                <p className="font-mono text-sm text-saffron">{step.number}</p>
+                <h3 className="mt-3 text-h4 text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm text-muted">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="border-t border-border section-y">
+        <Container>
+          <p className="eyebrow">{homeStack.eyebrow}</p>
+          <h2 className="mt-4 text-h1 text-ink">{homeStack.title}</h2>
+          <div className="mt-12 grid gap-8 md:grid-cols-12">
+            {homeStack.groups.map((group) => (
+              <div key={group.label} className="md:col-span-4 lg:col-span-4">
+                <h3 className="text-sm font-semibold text-ink">{group.label}</h3>
+                <ul className="mt-3 space-y-1">
+                  {group.items.map((item) => (
+                    <li key={item} className="text-sm text-muted">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* 7. Audit CTA */}
-      <section className="relative isolate overflow-hidden section-y">
-        <SiteImage
-          src={homeAudit.image.src}
-          alt={homeAudit.image.alt}
-          sizes="100vw"
-          className="absolute inset-0"
-          overlay="ink-left"
-        />
-        <div className="absolute inset-0 bg-void/70" />
-        <Container className="relative z-10">
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <p className="eyebrow text-saffron">{homeAudit.eyebrow}</p>
-              <h2 className="mt-5 max-w-xl text-h1 text-white">{homeAudit.title}</h2>
-              <p className="mt-4 max-w-xl text-body-lg text-white/70">{homeAudit.description}</p>
-            </div>
-            <form action="/free-website-audit" method="get" className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <Input
-                name="url"
-                type="url"
-                placeholder="https://yourwebsite.com"
-                className="h-12 border-white/15 bg-void/80 text-white placeholder:text-white/40"
-                required
-              />
-              <Button type="submit" variant="primary" size="lg">
-                Request audit
-              </Button>
-            </form>
-          </div>
+      <section className="border-t border-border section-y">
+        <Container>
+          <p className="eyebrow">{homeInsights.eyebrow}</p>
+          <h2 className="mt-4 max-w-[16ch] text-h1 text-ink">{homeInsights.title}</h2>
+          <ul className="mt-12 divide-y divide-border border-y border-border">
+            {homeInsights.items.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  href={`/insights/${article.slug}`}
+                  className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between"
+                >
+                  <span className="text-h4 text-ink">{article.h1}</span>
+                  <span className="text-sm text-saffron">Read</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/insights" className="mt-6 inline-flex text-sm font-semibold text-saffron">
+            All insights
+          </Link>
         </Container>
       </section>
 
-      {/* 8. Single FAQ + FAQPage schema */}
-      <section className="section-paper section-y">
+      <section className="border-t border-border section-y">
         <Container className="max-w-3xl">
-          <SectionHeader eyebrow="FAQ" title="Questions buyers ask" />
-          <div className="mt-10 divide-y divide-border border-y border-border">
-            {mergedFaq.map((item) => (
+          <p className="eyebrow">{homeFaq.eyebrow}</p>
+          <h2 className="mt-4 text-h1 text-ink">{homeFaq.title}</h2>
+          <div className="mt-8 divide-y divide-border border-y border-border">
+            {homeFaq.items.map((item) => (
               <details key={item.question} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-[0.9375rem] font-semibold text-ink tap-target marker:content-none dark:text-white [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <span
-                    aria-hidden
-                    className="text-muted transition-transform group-open:rotate-180"
-                  >
+                  <span aria-hidden className="text-muted group-open:rotate-180">
                     ▾
                   </span>
                 </summary>
@@ -339,36 +227,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 9. Contact form */}
-      <section id="enquire" className="section-ink section-y relative scroll-mt-24">
-        <Container className="relative z-10">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-            <div>
-              <p className="eyebrow text-saffron">{homeContact.eyebrow}</p>
-              <h2 className="mt-5 text-h1 text-white">{homeContact.title}</h2>
-              <p className="mt-5 max-w-xl text-body-lg text-white/65">
-                {homeContact.description} {site.phoneDisplay}.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="primary" size="lg">
-                  <a href={contactLinks.phoneHref}>Call {site.phoneDisplay}</a>
-                </Button>
-                <Button asChild variant="outlineDark" size="lg">
-                  <a
-                    href={contactLinks.whatsappWithMessage(
-                      "Hi Aanjaneya Technology — I'd like a quote.",
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp us
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <div className="rounded-md border border-white/10 bg-white/5 p-6 md:p-8">
-              <LeadForm formType="home" />
-            </div>
+      <section className="border-t border-border bg-void text-white section-y">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-saffron">{homeContact.eyebrow}</p>
+            <h2 className="mt-4 text-h1 text-white">{homeContact.title}</h2>
+            <p className="mt-5 text-body-lg text-white/70">{homeContact.description}</p>
+          </div>
+          <div className="lg:col-span-7">
+            <LeadForm formType="home" />
           </div>
         </Container>
       </section>

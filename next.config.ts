@@ -57,6 +57,51 @@ const nextConfig: NextConfig = {
     },
   },
   // www → apex: configure in Vercel Domains (canonical host = apex).
+  async redirects() {
+    const areas = [
+      "malviya-nagar",
+      "vaishali-nagar",
+      "c-scheme",
+      "mansarovar",
+      "raja-park",
+      "tonk-road",
+      "mi-road",
+      "sitapura",
+      "vki-area",
+      "jagatpura",
+      "pratap-nagar",
+      "vidhyadhar-nagar",
+      "jhotwara",
+      "sanganer",
+      "mahindra-world-city",
+    ];
+    const retiredWork = [
+      "diksha-education",
+      "shree-gajanan-caterers",
+      "pravah",
+      "brand-social-media-creatives",
+      "aanjaneya-technology-website",
+    ];
+    return [
+      ...areas.flatMap((area) => [
+        {
+          source: `/website-development-${area}-jaipur`,
+          destination: "/locations/jaipur",
+          statusCode: 301,
+        },
+        {
+          source: `/seo-services-${area}-jaipur`,
+          destination: "/locations/jaipur",
+          statusCode: 301,
+        },
+      ]),
+      ...retiredWork.map((slug) => ({
+        source: `/work/${slug}`,
+        destination: "/services",
+        statusCode: 301,
+      })),
+    ];
+  },
   async headers() {
     return [
       {

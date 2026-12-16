@@ -135,9 +135,9 @@ export const media = {
     src: `/media/brand/work-placeholder.svg`,
     alt: "Device mockup placeholder",
   },
-  founderPlaceholder: {
+  portraitSlot: {
     src: `/media/brand/jaipur-signal.svg`,
-    alt: "Founder photo placeholder",
+    alt: "Abstract geometric mark",
   },
   gallery: [
     {

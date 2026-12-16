@@ -1,13 +1,13 @@
 /* Premium consulting tokens — ink restraint, saffron sparingly */
 
 :root {
-  --brand-void: #070b14;
-  --brand-ink: #070b14;
-  --brand-ink-2: #0e1524;
-  --brand-ink-3: #162033;
-  --brand-saffron: #e8a317;
-  --brand-saffron-deep: #c8890f;
-  --brand-saffron-glow: rgba(232, 163, 23, 0.14);
+  --brand-void: #0a0f1c;
+  --brand-ink: #0a0f1c;
+  --brand-ink-2: #12182a;
+  --brand-ink-3: #1c2438;
+  --brand-saffron: #f59e0b;
+  --brand-saffron-deep: #d97706;
+  --brand-saffron-glow: rgba(245, 158, 11, 0.16);
   --brand-paper: #f7f7f5;
   --brand-white: #ffffff;
   --brand-line: #e4e2dc;
@@ -24,14 +24,14 @@
   --brand-navy-soft: var(--brand-ink-2);
   --brand-navy-muted: var(--brand-ink-3);
   --brand-saffron-hover: var(--brand-saffron-deep);
-  --brand-saffron-soft: #fff6e5;
+  --brand-saffron-soft: #fff7ed;
   --brand-surface: var(--brand-paper);
   --brand-surface-elevated: #efeee9;
   --brand-border: var(--brand-line);
   --brand-border-strong: #cdcbc4;
 
   /* Type — tighter tracking, larger display for MNC presence */
-  --text-display: clamp(3.25rem, 7.5vw, 5.75rem);
+  --text-display: clamp(3.25rem, 7.6vw, 7.5rem);
   --text-h1: clamp(2.5rem, 4.5vw, 3.75rem);
   --text-h2: clamp(1.875rem, 3vw, 2.75rem);
   --text-h3: clamp(1.25rem, 1.6vw, 1.5rem);
@@ -54,7 +54,7 @@
   --space-20: 5rem;
   --space-24: 6rem;
   --space-section-y: clamp(5rem, 10vw, 9rem);
-  --container-max: 72rem; /* slightly tighter reading width = premium */
+  --container-max: 80rem;
   --header-height: 4.25rem;
   --mobile-cta-height: 4.25rem;
   --radius-sm: 0.25rem;

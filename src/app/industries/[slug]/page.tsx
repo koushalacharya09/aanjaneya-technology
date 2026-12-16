@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/forms/lead-form";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { CtaBand } from "@/components/sections/cta-band";
+import { NetworkLinks } from "@/components/sections/network-links";
 import { FaqSection } from "@/components/sections/faq-section";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -204,6 +205,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <FaqSection items={industry.faqs} withSchema={false} />
 
+      <NetworkLinks />
       <CtaBand
         title="Let's design the right stack for your industry"
         primary={site.primaryCta}

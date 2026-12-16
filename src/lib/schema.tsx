@@ -11,6 +11,12 @@ export function organizationSchema() {
     "@type": "Organization",
     name: site.name,
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/brand/logo.svg"),
+    areaServed: [
+      { "@type": "City", name: "Jaipur" },
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
     ...(publicEmail() ? { email: publicEmail() } : {}),
     telephone: site.phoneE164,
     address: {
@@ -48,8 +54,8 @@ export function localBusinessSchema() {
     },
     areaServed: [
       { "@type": "City", name: "Jaipur" },
-      { "@type": "State", name: "Rajasthan" },
       { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
     ],
     openingHoursSpecification: site.hours.map((block) => ({
       "@type": "OpeningHoursSpecification",
@@ -121,7 +127,40 @@ export function serviceSchema({
       "@type": "Organization",
       name: site.name,
     },
-    areaServed: ["Jaipur", "Rajasthan", "India"],
+    areaServed: ["Jaipur", "India", "Worldwide"],
+  };
+}
+
+export function articleSchema({
+  title,
+  description,
+  path,
+  datePublished,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    datePublished,
+    dateModified: datePublished,
+    mainEntityOfPage: absoluteUrl(path),
+    author: {
+      "@type": "Organization",
+      name: site.name,
+      url: absoluteUrl("/"),
+    },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: absoluteUrl("/"),
+    },
+    image: absoluteUrl("/opengraph-image"),
   };
 }
 

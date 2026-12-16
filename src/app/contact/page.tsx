@@ -18,7 +18,7 @@ export default function ContactPage() {
         <Container className="relative z-10">
           <p className="eyebrow">Contact</p>
           <h1 className="mt-4 max-w-3xl text-h1 text-white">
-            Let’s talk about what’s next.
+            Book a consultation.
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-muted-dark">
             Call, WhatsApp, or send a short brief. We’ll reply with clear

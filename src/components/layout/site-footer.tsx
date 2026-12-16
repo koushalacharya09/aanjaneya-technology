@@ -3,10 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/container";
-import {
-  buildLandingSlug,
-  featuredLocationAreas,
-} from "@/content/locations";
+import { cities } from "@/content/locations/cities";
 import {
   contactLinks,
   footerNav,
@@ -38,19 +35,16 @@ export function SiteFooter() {
                 className="pointer-events-none absolute -inset-3 rounded-lg bg-saffron/15 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                 aria-hidden
               />
-              <span className="relative inline-flex overflow-hidden rounded-md border border-saffron/35 bg-gradient-to-br from-[#3a0a10] via-[#1a0508] to-[#0a0304] p-2.5 shadow-[0_0_0_1px_rgba(232,163,23,0.12),0_18px_40px_-18px_rgba(0,0,0,0.85)] ring-1 ring-white/5 transition duration-300 group-hover:border-saffron/55 group-hover:shadow-[0_0_0_1px_rgba(232,163,23,0.22),0_22px_48px_-16px_rgba(232,163,23,0.25)] sm:p-3">
-                <span
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-saffron/70 to-transparent"
-                  aria-hidden
-                />
-                <Logo variant="full" tone="light" size="lg" href="" className="relative z-[1]" />
-              </span>
+              <Logo variant="full" tone="light" size="lg" href="" className="relative z-[1]" />
             </Link>
             <p className="mt-7 max-w-sm text-body-lg font-semibold tracking-tight text-white">
               {site.tagline}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
               {site.description}
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
+              {site.officesLine}
             </p>
             {publishedSocials.length > 0 ? (
               <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
@@ -162,15 +156,15 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 border-t border-white/[0.06] pt-10">
-          <h2 className="text-eyebrow text-saffron">Website & SEO in Jaipur areas</h2>
+          <h2 className="text-eyebrow text-saffron">Cities</h2>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-            {featuredLocationAreas.map((area) => (
-              <li key={area.slug}>
+            {cities.map((city) => (
+              <li key={city.slug}>
                 <Link
-                  href={`/${buildLandingSlug("website", area.slug)}`}
+                  href={`/locations/${city.slug}`}
                   className="text-sm text-white/55 transition-colors hover:text-white"
                 >
-                  {area.name}
+                  {city.name}
                 </Link>
               </li>
             ))}

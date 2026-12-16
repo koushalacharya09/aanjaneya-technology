@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import { insights } from "@/content/insights/articles";
+import { cities } from "@/content/locations/cities";
 import { allServices } from "@/content/services";
 import { industries } from "@/content/industries";
-import { workProjects } from "@/content/work";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/industries",
-    "/work",
+    "/insights",
+    "/global-delivery",
+    "/locations",
     "/contact",
     "/get-a-quote",
     "/free-website-audit",
@@ -41,11 +44,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...workProjects.map((project) => ({
-      url: absoluteUrl(`/work/${project.slug}`),
+    ...cities.map((city) => ({
+      url: absoluteUrl(`/locations/${city.slug}`),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...insights.map((article) => ({
+      url: absoluteUrl(`/insights/${article.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

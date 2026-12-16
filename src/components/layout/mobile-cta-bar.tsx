@@ -36,11 +36,11 @@ export function MobileCtaBar() {
           WhatsApp
         </a>
         <Link
-          href={site.primaryCta.href}
-          className="tap-target inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md bg-saffron px-2 py-2 text-xs font-semibold text-ink"
+          href={site.proposalCta.href}
+          className="tap-target inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md bg-saffron px-2 py-2 text-xs font-semibold text-[#0A0F1C]"
         >
           <FileText className="size-4" aria-hidden />
-          Get a quote
+          Proposal
         </Link>
       </div>
     </div>

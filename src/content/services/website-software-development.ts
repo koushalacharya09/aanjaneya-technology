@@ -195,7 +195,7 @@ export const serviceWebsiteSoftware = {
       title: "Partnering with Aanjaneya Technology in Jaipur",
       paragraphs: [
         "We are a Jaipur-based team that speaks business language first and technology second. You get direct access to people who can explain trade-offs—build versus buy, phase one versus phase two, custom theme versus component library—without hiding behind tickets.",
-        "Projects move in visible milestones. You see staging links, comment on real screens, and approve before production cutover. We are comfortable sitting with your founder, marketing lead, and operations manager in the same room so decisions do not bounce between vendors for weeks.",
+        "Projects move in visible milestones. You see staging links, comment on real screens, and approve before production cutover. We are comfortable sitting with your leadership, marketing lead, and operations manager in the same room so decisions do not bounce between vendors for weeks.",
         "When you are ready to grow further, our other capabilities—search visibility, branding, analytics, automation, and broader digital transformation—sit on the same partnership model. The website or application we ship is the foundation, not a one-off brochure. Tell us what is not working today; we will help you choose the smallest serious build that fixes it.",
       ],
     },

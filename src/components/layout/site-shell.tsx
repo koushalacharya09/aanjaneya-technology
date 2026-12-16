@@ -4,6 +4,7 @@ import { CursorSpotlight } from "@/components/home/cursor-spotlight";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -11,6 +12,7 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
+      <SmoothScroll />
       <CursorSpotlight />
       <ScrollProgress />
       <SiteHeader />

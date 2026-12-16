@@ -70,7 +70,7 @@ export const industryLogisticsEcommerce = {
       {
         name: "Analytics",
         description:
-          "Which lanes or SKUs earn enquiries—reported in language ops and founders share.",
+          "Which lanes or SKUs earn enquiries—reported in language ops and leadership share.",
       },
     ],
   },
@@ -85,7 +85,7 @@ export const industryLogisticsEcommerce = {
       {
         name: "Mobile-first ops",
         description:
-          "Drivers, warehouse leads and founders check everything on phones.",
+          "Drivers, warehouse leads and operators check everything on phones.",
       },
       {
         name: "D2C brand craft",

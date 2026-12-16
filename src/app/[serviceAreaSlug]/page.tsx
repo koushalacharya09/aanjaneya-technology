@@ -1,10 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
-import { LocationLandingPage } from "@/components/locations/location-landing-page";
-import {
-  allLocationSlugs,
-  getLocationLanding,
-} from "@/content/locations";
+import { allLocationSlugs, getLocationLanding } from "@/content/locations";
 import { createMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ serviceAreaSlug: string }> };
@@ -30,5 +26,5 @@ export default async function ServiceAreaLandingPage({ params }: Props) {
   const { serviceAreaSlug } = await params;
   const landing = getLocationLanding(serviceAreaSlug);
   if (!landing) notFound();
-  return <LocationLandingPage landing={landing} />;
+  permanentRedirect("/locations/jaipur");
 }
