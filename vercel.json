@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/free-website-audit",
+      "destination": "/audit",
+      "permanent": true
+    },
+    {
+      "source": "/locations/jaipur",
+      "destination": "/jaipur",
+      "permanent": true
+    }
+  ]
+}

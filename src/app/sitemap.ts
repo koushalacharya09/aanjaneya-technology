@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { insights } from "@/content/insights/articles";
 import { cities } from "@/content/locations/cities";
+import { jaipurServiceSlugs } from "@/content/pricing";
 import { allServices } from "@/content/services";
-import { industries } from "@/content/industries";
+import { priorityIndustries } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,25 +16,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights",
     "/global-delivery",
     "/locations",
+    "/jaipur",
+    "/offshore-development",
+    "/white-label-development",
     "/trust",
     "/compare",
     "/work",
+    "/audit",
+    "/estimate",
     "/contact",
     "/get-a-quote",
-    "/free-website-audit",
     "/privacy-policy",
     "/terms",
   ];
 
   const now = new Date();
 
-  /** Location landings stay out of the sitemap while noindex (until 500+ unique words). */
   return [
     ...staticRoutes.map((path) => ({
       url: absoluteUrl(path || "/"),
       lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.7,
+      priority: path === "" ? 1 : path === "/jaipur" || path === "/audit" ? 0.9 : 0.7,
     })),
     ...allServices.map((service) => ({
       url: absoluteUrl(`/services/${service.slug}`),
@@ -41,7 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...industries.map((industry) => ({
+    ...jaipurServiceSlugs.map((slug) => ({
+      url: absoluteUrl(`/services/${slug}/jaipur`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...priorityIndustries.map((industry) => ({
       url: absoluteUrl(`/industries/${industry.slug}`),
       lastModified: now,
       changeFrequency: "monthly" as const,

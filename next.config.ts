@@ -86,20 +86,30 @@ const nextConfig: NextConfig = {
       ...areas.flatMap((area) => [
         {
           source: `/website-development-${area}-jaipur`,
-          destination: "/locations/jaipur",
+          destination: "/jaipur",
           statusCode: 301,
         },
         {
           source: `/seo-services-${area}-jaipur`,
-          destination: "/locations/jaipur",
+          destination: "/jaipur",
           statusCode: 301,
         },
       ]),
       ...retiredWork.map((slug) => ({
         source: `/work/${slug}`,
-        destination: "/services",
+        destination: "/work",
         statusCode: 301,
       })),
+      {
+        source: "/free-website-audit",
+        destination: "/audit",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/jaipur",
+        destination: "/jaipur",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

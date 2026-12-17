@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getIndustry, industries as industryContent } from "@/content/industries";
 import { keywordMap } from "@/content/seo/keyword-map";
-import { contactLinks, services, site } from "@/content/site";
+import { contactLinks, industries as siteIndustries, services, site } from "@/content/site";
 import { breadcrumbSchema, faqSchema, JsonLd } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
 
@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
+  const fromSite = siteIndustries.find((i) => i.slug === slug);
+  const deep = Boolean(fromSite?.priority);
   return createMetadata({
     title: industry.metaTitle,
     description: industry.metaDescription,
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: Props) {
       keywordMap.industriesBySlug[
         slug as keyof typeof keywordMap.industriesBySlug
       ],
+    noIndex: !deep,
   });
 }
 

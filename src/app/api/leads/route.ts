@@ -5,6 +5,7 @@ import { sendLeadNotification } from "@/lib/email/leads";
 import { syncLeadToCrm } from "@/lib/integrations/crm";
 import { rateLimitLeads } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { scoreLead } from "@/lib/score";
 import {
   auditLeadSchema,
   contactLeadSchema,
@@ -128,8 +129,33 @@ export async function POST(request: Request) {
       console.warn("[leads] DATABASE_URL not configured — email-only path");
     }
 
+    const scored = scoreLead({
+      budget: data.budget,
+      timeline: data.timeline,
+      email: data.email,
+      whatsappOptIn: body.whatsappOptIn === true,
+      auditRun: formType === "audit",
+      description: data.description,
+    });
+
+    if (scored.band === "hot") {
+      console.info("[leads] hot lead", {
+        id: savedId,
+        score: scored.score,
+        reasons: scored.reasons,
+      });
+    }
+
     try {
-      await sendLeadNotification(leadRecord);
+      await sendLeadNotification({
+        ...leadRecord,
+        description: [
+          leadRecord.description,
+          `Lead score: ${scored.band} (${scored.score}) — ${scored.reasons.join("; ")}`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      });
     } catch (error) {
       console.error("[leads] email send failed", {
         reason: error instanceof Error ? error.message : "unknown",
@@ -150,6 +176,7 @@ export async function POST(request: Request) {
       ok: true,
       id: savedId,
       redirectTo: "/thank-you",
+      scoreBand: scored.band,
     });
   } catch (error) {
     console.error("[leads] unexpected error", {

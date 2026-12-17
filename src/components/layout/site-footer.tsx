@@ -158,16 +158,26 @@ export function SiteFooter() {
         <div className="mt-14 border-t border-white/[0.06] pt-10">
           <h2 className="text-eyebrow text-saffron">Cities</h2>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-            {cities.map((city) => (
-              <li key={city.slug}>
-                <Link
-                  href={`/locations/${city.slug}`}
-                  className="text-sm text-white/55 transition-colors hover:text-white"
-                >
-                  {city.name}
-                </Link>
-              </li>
-            ))}
+            <li>
+              <Link
+                href="/jaipur"
+                className="text-sm font-medium text-saffron transition-colors hover:text-white"
+              >
+                Jaipur hub
+              </Link>
+            </li>
+            {cities
+              .filter((city) => city.slug !== "jaipur")
+              .map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    href={`/locations/${city.slug}`}
+                    className="text-sm text-white/55 transition-colors hover:text-white"
+                  >
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </div>
 

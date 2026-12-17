@@ -50,19 +50,22 @@ export default function WorkPage() {
                     {study.problem}
                   </p>
                   <p className="text-sm text-muted">
-                    <span className="font-semibold text-ink">Approach. </span>
+                    <span className="font-semibold text-ink">Solution. </span>
                     {study.approach}
                   </p>
                   <p className="text-xs text-muted">{study.note}</p>
                 </div>
-                <dl className="grid gap-3 sm:grid-cols-3 lg:col-span-6">
-                  {study.metrics.map((metric) => (
-                    <div key={metric.label} className="border border-border p-4">
-                      <dt className="text-xs text-muted">{metric.label}</dt>
-                      <dd className="mt-2 text-h3 text-ink">{metric.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <div className="lg:col-span-6">
+                  <p className="text-sm font-semibold text-ink">Result</p>
+                  <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+                    {study.metrics.map((metric) => (
+                      <div key={metric.label} className="border border-border p-4">
+                        <dt className="text-xs text-muted">{metric.label}</dt>
+                        <dd className="mt-2 text-h3 text-ink">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             </article>
           ))}

@@ -9,9 +9,11 @@ import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
+  homeAiTools,
   homeBuyers,
   homeContact,
-  homeDelivery,
+  homeData,
+  homeEngagement,
   homeFaq,
   homeHero,
   homeIndustries,
@@ -19,7 +21,7 @@ import {
   homeProcess,
   homeProof,
   homeServices,
-  homeStack,
+  homeTools,
 } from "@/content/home";
 import { keywordMap } from "@/content/seo/keyword-map";
 import { createMetadata } from "@/lib/seo";
@@ -64,15 +66,7 @@ export default function HomePage() {
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outlineDark" size="lg">
-                <Link href={homeHero.secondaryCta.href}>{homeHero.secondaryCta.label}</Link>
-              </Button>
-              <WhatsAppCta
-                intent="Homepage consultation"
-                variant="whatsapp"
-                label="WhatsApp now"
-                showSla
-              />
+              <WhatsAppCta intent="Homepage" label="Chat on WhatsApp" showSla />
             </div>
           </Container>
           <div className="relative hidden min-h-[40vh] lg:col-span-5 lg:block">
@@ -81,92 +75,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-border section-y">
+      <section className="border-b border-border py-8">
         <Container>
-          <p className="eyebrow">{homeBuyers.eyebrow}</p>
-          <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeBuyers.title}</h2>
-          <div className="mt-12 grid gap-px border border-border bg-border lg:grid-cols-3">
-            {homeBuyers.items.map((mode) => (
-              <article key={mode.id} className="bg-paper p-8">
-                <h3 className="text-h3 text-ink">{mode.title}</h3>
-                <p className="mt-3 text-sm text-muted">{mode.description}</p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={mode.href} className="text-sm font-semibold text-saffron">
-                    Continue
-                  </Link>
-                  <WhatsAppCta
-                    intent={mode.waIntent}
-                    label="WhatsApp"
-                    size="sm"
-                    className="inline-flex"
-                  />
-                </div>
-              </article>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            {homeTools.eyebrow}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {homeTools.items.map((tool) => (
+              <li key={tool} className="text-sm text-ink">
+                {tool}
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
       <section className="section-paper section-y">
         <Container>
-          <p className="eyebrow">{homeProof.eyebrow}</p>
-          <h2 className="mt-4 max-w-[18ch] text-display text-ink">{homeProof.title}</h2>
-          <div className="mt-12 space-y-10">
-            {homeProof.items.map((study) => (
-              <article
-                key={study.slug}
-                className="grid gap-8 border-t border-border pt-10 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-saffron">
-                    {study.label}
-                  </p>
-                  <h3 className="mt-3 text-h2 text-ink">{study.title}</h3>
-                  <p className="mt-4 text-sm text-muted">{study.problem}</p>
-                  <p className="mt-3 text-sm text-ink">{study.approach}</p>
-                  <p className="mt-4 text-xs text-muted">{study.note}</p>
-                </div>
-                <div className="lg:col-span-7">
-                  <dl className="grid gap-4 sm:grid-cols-3">
-                    {study.metrics.map((metric) => (
-                      <div key={metric.label} className="border border-border p-5">
-                        <dt className="text-xs text-muted">{metric.label}</dt>
-                        <dd className="mt-2 text-h2 text-ink">{metric.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {study.stack.map((item) => (
-                      <li
-                        key={item}
-                        className="border border-border px-2 py-1 text-xs text-muted"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-          <Link href="/work" className="mt-10 inline-flex text-sm font-semibold text-saffron">
-            All proof
-          </Link>
-        </Container>
-      </section>
-
-      <section className="border-t border-border section-y">
-        <Container>
           <Reveal>
             <p className="eyebrow">{homeServices.eyebrow}</p>
             <h2 className="mt-4 max-w-[14ch] text-display text-ink">{homeServices.title}</h2>
           </Reveal>
-          <ol className="mt-16 divide-y divide-border border-y border-border">
+          <ol className="mt-14 divide-y divide-border border-y border-border">
             {homeServices.items.map((service, index) => (
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="grid gap-4 py-8 md:grid-cols-12 md:items-baseline"
+                  className="grid gap-4 py-7 md:grid-cols-12 md:items-baseline"
                 >
                   <span className="font-mono text-sm text-saffron md:col-span-1">
                     {String(index + 1).padStart(2, "0")}
@@ -183,63 +118,26 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section className="border-t border-border section-y" id="assistant">
+        <Container>
+          <p className="eyebrow">{homeAiTools.eyebrow}</p>
+          <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeAiTools.title}</h2>
+          <div className="mt-12 grid gap-px border border-border bg-border md:grid-cols-3">
+            {homeAiTools.items.map((tool) => (
+              <Link key={tool.href} href={tool.href} className="bg-paper p-8">
+                <h3 className="text-h4 text-ink">{tool.title}</h3>
+                <p className="mt-3 text-sm text-muted">{tool.description}</p>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <section className="border-t border-border section-y">
         <Container>
-          <p className="eyebrow">{homeIndustries.eyebrow}</p>
-          <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeIndustries.title}</h2>
-          <ul className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {homeIndustries.items.map((industry) => (
-              <li key={industry.slug} className="bg-paper">
-                <Link href={`/industries/${industry.slug}`} className="block p-8">
-                  <h3 className="text-h4 text-ink">{industry.name}</h3>
-                  <p className="mt-3 text-sm text-muted">{industry.hoverSolution}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="bg-void text-white section-y">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow text-saffron">{homeDelivery.eyebrow}</p>
-            <h2 className="mt-4 text-h1 text-white">{homeDelivery.title}</h2>
-            <p className="mt-6 text-body-lg text-white/70">{homeDelivery.timezones}</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/global-delivery"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-saffron"
-              >
-                Global delivery <ArrowRight className="size-4" />
-              </Link>
-              <Link href="/trust" className="text-sm font-semibold text-white/80">
-                Trust center
-              </Link>
-              <Link href="/compare" className="text-sm font-semibold text-white/80">
-                Compare options
-              </Link>
-            </div>
-          </div>
-          <ol className="lg:col-span-7">
-            {homeDelivery.models.map((model, index) => (
-              <li key={model.title} className="border-t border-white/15 py-6">
-                <p className="font-mono text-xs text-saffron">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 text-h3 text-white">{model.title}</h3>
-                <p className="mt-2 max-w-lg text-sm text-white/70">{model.description}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section className="section-paper section-y">
-        <Container>
           <p className="eyebrow">{homeProcess.eyebrow}</p>
-          <h2 className="mt-4 max-w-[18ch] text-display text-ink">{homeProcess.title}</h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-5">
+          <h2 className="mt-4 text-display text-ink">{homeProcess.title}</h2>
+          <ol className="mt-14 grid gap-8 md:grid-cols-4">
             {homeProcess.steps.map((step) => (
               <li key={step.number}>
                 <p className="font-mono text-sm text-saffron">{step.number}</p>
@@ -253,41 +151,131 @@ export default function HomePage() {
 
       <section className="border-t border-border section-y">
         <Container>
-          <p className="eyebrow">{homeStack.eyebrow}</p>
-          <h2 className="mt-4 text-h1 text-ink">{homeStack.title}</h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-12">
-            {homeStack.groups.map((group) => (
-              <div key={group.label} className="md:col-span-4">
-                <h3 className="text-sm font-semibold text-ink">{group.label}</h3>
-                <ul className="mt-3 space-y-1">
-                  {group.items.map((item) => (
-                    <li key={item} className="text-sm text-muted">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <p className="eyebrow">{homeProof.eyebrow}</p>
+          <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeProof.title}</h2>
+          <div className="mt-12 space-y-10">
+            {homeProof.items.map((study) => (
+              <article key={study.slug} className="border-t border-border pt-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-saffron">
+                  {study.label}
+                </p>
+                <h3 className="mt-3 text-h2 text-ink">{study.title}</h3>
+                <div className="mt-6 grid gap-6 lg:grid-cols-3">
+                  <div>
+                    <p className="text-xs font-semibold text-ink">Problem</p>
+                    <p className="mt-2 text-sm text-muted">{study.problem}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-ink">Solution</p>
+                    <p className="mt-2 text-sm text-muted">{study.approach}</p>
+                  </div>
+                  <dl className="grid gap-2">
+                    {study.metrics.map((metric) => (
+                      <div key={metric.label} className="flex items-baseline justify-between gap-3 border border-border px-3 py-2">
+                        <dt className="text-xs text-muted">{metric.label}</dt>
+                        <dd className="text-sm font-semibold text-ink">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </article>
             ))}
           </div>
-          <p className="mt-10 text-sm text-muted">
-            Careers: we hire builders who write clearly. Email interest to the number on WhatsApp with subject “Careers”.
-          </p>
+          <Link href="/work" className="mt-8 inline-flex text-sm font-semibold text-saffron">
+            All proof
+          </Link>
+        </Container>
+      </section>
+
+      <section className="border-t border-border section-y">
+        <Container>
+          <p className="eyebrow">{homeIndustries.eyebrow}</p>
+          <h2 className="mt-4 text-h1 text-ink">{homeIndustries.title}</h2>
+          <ul className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+            {homeIndustries.items.map((industry) => (
+              <li key={industry.slug} className="bg-paper p-5">
+                <Link href={`/industries/${industry.slug}`} className="text-sm font-semibold text-ink">
+                  {industry.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-border section-y">
+        <Container>
+          <p className="eyebrow">{homeBuyers.eyebrow}</p>
+          <h2 className="mt-4 text-h1 text-ink">{homeBuyers.title}</h2>
+          <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+            {homeBuyers.items.map((mode) => (
+              <article key={mode.id} className="bg-paper p-8">
+                <h3 className="text-h4 text-ink">{mode.title}</h3>
+                <p className="mt-3 text-sm text-muted">{mode.description}</p>
+                <Link href={mode.href} className="mt-4 inline-flex text-sm font-semibold text-saffron">
+                  Continue
+                </Link>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-void text-white section-y">
+        <Container>
+          <p className="eyebrow text-saffron">{homeEngagement.eyebrow}</p>
+          <h2 className="mt-4 text-h1 text-white">{homeEngagement.title}</h2>
+          <p className="mt-4 max-w-2xl text-sm text-white/65">{homeEngagement.note}</p>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {homeEngagement.models.map((model) => (
+              <article key={model.id} className="border border-white/15 p-6">
+                <h3 className="text-h4 text-white">{model.name}</h3>
+                <p className="mt-2 text-saffron">
+                  {model.inr} · {model.usd}
+                </p>
+                <p className="mt-3 text-sm text-white/65">{model.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-4 text-sm">
+            <Link href="/estimate" className="font-semibold text-saffron">
+              Cost estimator
+            </Link>
+            <Link href="/jaipur" className="text-white/80">
+              Jaipur hub
+            </Link>
+            <Link href="/offshore-development" className="text-white/80">
+              Offshore
+            </Link>
+            <Link href="/trust" className="text-white/80">
+              Trust center
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-border section-y">
+        <Container className="max-w-3xl">
+          <h2 className="text-h2 text-ink">{homeData.title}</h2>
+          <ul className="mt-6 space-y-3">
+            {homeData.items.map((item) => (
+              <li key={item} className="border-t border-border pt-3 text-sm text-muted">
+                {item}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
       <section className="border-t border-border section-y">
         <Container>
           <p className="eyebrow">{homeInsights.eyebrow}</p>
-          <h2 className="mt-4 max-w-[16ch] text-h1 text-ink">{homeInsights.title}</h2>
-          <ul className="mt-12 divide-y divide-border border-y border-border">
+          <h2 className="mt-4 text-h1 text-ink">{homeInsights.title}</h2>
+          <ul className="mt-10 divide-y divide-border border-y border-border">
             {homeInsights.items.map((article) => (
               <li key={article.slug}>
-                <Link
-                  href={`/insights/${article.slug}`}
-                  className="flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between"
-                >
-                  <span className="text-h4 text-ink">{article.h1}</span>
-                  <span className="text-sm text-saffron">Read</span>
+                <Link href={`/insights/${article.slug}`} className="block py-5 text-h4 text-ink">
+                  {article.h1}
                 </Link>
               </li>
             ))}
@@ -302,11 +290,8 @@ export default function HomePage() {
           <div className="mt-8 divide-y divide-border border-y border-border">
             {homeFaq.items.map((item) => (
               <details key={item.question} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <span aria-hidden className="text-muted group-open:rotate-180">
-                    ▾
-                  </span>
                 </summary>
                 <p className="pb-5 text-sm text-muted">{item.answer}</p>
               </details>
@@ -322,11 +307,7 @@ export default function HomePage() {
             <h2 className="mt-4 text-h1 text-white">{homeContact.title}</h2>
             <p className="mt-5 text-body-lg text-white/70">{homeContact.description}</p>
             <div className="mt-8">
-              <WhatsAppCta
-                intent="Homepage consultation form"
-                variant="whatsapp"
-                showSla
-              />
+              <WhatsAppCta intent="Homepage final CTA" showSla />
             </div>
           </div>
           <div className="lg:col-span-7">

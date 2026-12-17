@@ -1,25 +1,25 @@
-import { priorityIndustries, services, site, techStackGroups } from "@/content/site";
+import { priorityIndustries, services, site } from "@/content/site";
 import { insights } from "@/content/insights/articles";
 import { buyerModes, caseStudies } from "@/content/proof";
+import {
+  dataHandling,
+  namedProcess,
+  rateTable,
+  toolsWeUse,
+} from "@/content/pricing";
 
 export const homeHero = {
   eyebrow: site.tagline,
   headline: "Engineering digital growth for ambitious businesses.",
   sub: site.supportingLine,
-  primaryCta: site.primaryCta,
-  secondaryCta: site.proposalCta,
+  primaryCta: { label: "Get a free AI website audit", href: "/audit" },
+  secondaryCta: { label: "Chat on WhatsApp", href: "whatsapp" as const },
+  tertiaryCta: site.proposalCta,
 } as const;
 
-export const homeBuyers = {
-  eyebrow: "Choose your path",
-  title: "Three buyers. Three next steps.",
-  items: buyerModes,
-} as const;
-
-export const homeProof = {
-  eyebrow: "Proof",
-  title: "Outcomes we can defend. Names when permitted.",
-  items: caseStudies,
+export const homeTools = {
+  eyebrow: "Tools we work with",
+  items: toolsWeUse,
 } as const;
 
 export const homeServices = {
@@ -28,92 +28,102 @@ export const homeServices = {
   items: services,
 } as const;
 
-export const homeIndustries = {
-  eyebrow: "Industries",
-  title: "Where the work repeats, we go deeper.",
-  items: priorityIndustries.slice(0, 6),
-} as const;
-
-export const homeDelivery = {
-  eyebrow: "Global delivery",
-  title: "Three ways to engage. One clock you can plan against.",
-  models: [
+export const homeAiTools = {
+  eyebrow: "AI tools",
+  title: "Audit. Estimate. Ask — without invented quotes.",
+  items: [
     {
-      title: "Fixed scope",
-      description: "A bounded release, a date, and a price. Changes are written and priced.",
+      title: "Free AI website audit",
+      description: "PageSpeed scores for performance, SEO and accessibility.",
+      href: "/audit",
     },
     {
-      title: "Dedicated team",
-      description: "A named pod and a backlog you reorder. You supply a product owner.",
+      title: "Cost estimator",
+      description: "Indicative INR/USD ranges from a published rate table.",
+      href: "/estimate",
     },
     {
-      title: "Retainer",
-      description: "Monthly capacity for a live site or system, with a named owner.",
+      title: "Grounded assistant",
+      description: "Answers only from published materials. Handoff to WhatsApp.",
+      href: "#assistant",
     },
   ],
-  timezones:
-    "IST is the working day. UK and EU overlap our afternoon. US East overlaps a scheduled evening review. Middle East hours sit inside the IST day.",
 } as const;
 
 export const homeProcess = {
-  eyebrow: "How we work",
-  title: "Discover. Plan. Build. Launch. Grow.",
-  steps: [
-    { number: "01", title: "Discover", description: "The problem, the user, and whether we should take it." },
-    { number: "02", title: "Plan", description: "Scope, non-goals, timeline, and price in one document." },
-    { number: "03", title: "Build", description: "Staging URL, weekly note, one approver." },
-    { number: "04", title: "Launch", description: "Production, access in your name, a short hypercare window." },
-    { number: "05", title: "Grow", description: "Measure enquiries or the workflow. Change what the numbers support." },
-  ],
+  eyebrow: namedProcess.name,
+  title: "Discover → Design → Build → Grow",
+  steps: namedProcess.steps,
 } as const;
 
-export const homeStack = {
-  eyebrow: "Technology",
-  title: "A stack we can operate.",
-  groups: techStackGroups,
+export const homeProof = {
+  eyebrow: "Work",
+  title: "Problem → Solution → Result",
+  items: caseStudies,
 } as const;
+
+export const homeBuyers = {
+  eyebrow: "Buyer paths",
+  title: "India SME · Enterprise · Global",
+  items: buyerModes,
+} as const;
+
+export const homeIndustries = {
+  eyebrow: "Industries",
+  title: "Where we go deep first",
+  items: priorityIndustries.slice(0, 5),
+} as const;
+
+export const homeEngagement = {
+  eyebrow: "Engagement models",
+  title: "Starting from published ranges",
+  note: rateTable.currencyNote,
+  models: rateTable.models,
+} as const;
+
+export const homeData = dataHandling;
 
 export const homeInsights = {
   eyebrow: "Insights",
-  title: "Notes for buyers who want a number and a boundary.",
+  title: "Guides buyers actually search",
   items: insights.slice(0, 3),
 } as const;
 
 export const homeFaq = {
   eyebrow: "FAQ",
-  title: "Before you book.",
+  title: "Before you book",
   items: [
     {
       question: "Where is the team based?",
       answer:
-        "Jaipur is the headquarters. We deliver remotely across India and to clients in the UK, EU, US and Middle East, with a scheduled timezone overlap.",
+        "Jaipur is headquarters. We deliver across India and to UK, EU, US and Middle East buyers with a scheduled overlap.",
     },
     {
-      question: "How fast do you reply on WhatsApp?",
+      question: "How fast is WhatsApp?",
       answer:
-        "Mon–Sat 10:00–19:00 IST we aim to reply to website WhatsApp briefs within 15 minutes. Outside hours we reply next working window.",
+        "Mon–Sat 10:00–19:00 IST we aim to reply within 15 minutes to website briefs. A real person — not a bot — handles sales chat.",
     },
     {
-      question: "Do you publish client logos?",
+      question: "Are the prices on the site final quotes?",
+      answer:
+        "No. They are indicative starting bands from our rate table. A proposal follows a written scope.",
+    },
+    {
+      question: "Do you show client logos?",
       answer:
         "Only with permission. Until then we publish anonymized case studies with metrics we can defend.",
     },
     {
-      question: "What does AI work actually include?",
+      question: "Will the AI assistant invent a price?",
       answer:
-        "RAG over private docs, document intelligence, WhatsApp ops bots, workflow automation, evaluation sets, and basic MLOps — not a chatbot demo.",
-    },
-    {
-      question: "How do we start?",
-      answer:
-        "Book a consultation, continue on WhatsApp with a prefilled brief, or request a proposal if you already know the outcome and the date.",
+        "No. It answers from published materials only and hands off to WhatsApp for scoped numbers.",
     },
   ],
 } as const;
 
 export const homeContact = {
-  eyebrow: "Consultation",
-  title: "Book a consultation — or continue on WhatsApp.",
+  eyebrow: "Start",
+  title: "Get a free AI website audit — or continue on WhatsApp.",
   description:
-    "Tell us the outcome and the date you care about. Form submissions open the same brief on WhatsApp for the fastest follow-up.",
+    "Form submissions save a WhatsApp brief for the fastest follow-up. Opt in if you want updates on WhatsApp.",
 } as const;

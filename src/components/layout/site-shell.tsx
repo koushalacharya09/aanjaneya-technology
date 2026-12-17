@@ -8,6 +8,8 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { ClientOnly } from "@/components/ui/client-only";
+import { SiteAssistant } from "@/components/ai/site-assistant";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -24,6 +26,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div id="mobile-nav-portal" />
       <MobileCtaBar />
       <FloatingWhatsApp />
+      <ClientOnly>
+        <SiteAssistant />
+      </ClientOnly>
     </ThemeProvider>
   );
 }

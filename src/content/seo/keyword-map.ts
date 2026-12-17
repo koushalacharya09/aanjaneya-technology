@@ -1,10 +1,10 @@
 export const keywordMap = {
   home: {
-    primary: "software development company India",
+    primary: "software development company Jaipur India",
     title:
-      "Software Development Company in India | Aanjaneya Technology",
+      "Software Development Company in Jaipur, India | Aanjaneya Technology",
     description:
-      "Jaipur-headquartered technology partner for websites, software, AI and data. Delivery across India and for international clients.",
+      "Jaipur-headquartered technology partner for websites, software, AI and data. Free AI audit, indicative pricing, WhatsApp-first delivery across India and internationally.",
   },
   about: {
     primary: "technology company in Jaipur",

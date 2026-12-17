@@ -46,10 +46,15 @@ export const site = {
     facebook: "",
     x: "",
   },
-  /** Primary close — consultation. Proposal is a separate path. */
-  primaryCta: { label: "Book a Consultation", href: "/contact" },
+  /** Primary close — AI audit magnet. Proposal / consultation are secondary paths. */
+  primaryCta: { label: "Get a free AI website audit", href: "/audit" },
   proposalCta: { label: "Request a Proposal", href: "/get-a-quote" },
-  secondaryCta: { label: "Request a Proposal", href: "/get-a-quote" },
+  secondaryCta: { label: "Chat on WhatsApp", href: "whatsapp" as const },
+  consultationCta: { label: "Book a Consultation", href: "/contact" },
+  /** Named WhatsApp desk — real person, not a bot (Webkul-style). */
+  whatsappAgentName: "Aanjaneya desk",
+  whatsappReplyPromise: "Replies within 1 hour, 10am–7pm IST (aim 15 min)",
+  privacyNoticeVersion: "2026-12-16",
 } as const;
 
 export const contactLinks = {
@@ -299,9 +304,13 @@ export const footerNav = {
     { label: "Global Delivery", href: "/global-delivery" },
     { label: "Trust center", href: "/trust" },
     { label: "Compare", href: "/compare" },
+    { label: "Jaipur hub", href: "/jaipur" },
+    { label: "Offshore", href: "/offshore-development" },
+    { label: "White label", href: "/white-label-development" },
+    { label: "AI audit", href: "/audit" },
+    { label: "Cost estimator", href: "/estimate" },
     { label: "Contact", href: "/contact" },
     { label: "Request a Proposal", href: "/get-a-quote" },
-    { label: "Free website audit", href: "/free-website-audit" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },

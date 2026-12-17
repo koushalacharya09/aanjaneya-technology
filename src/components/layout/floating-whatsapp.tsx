@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 
 import { CONSENT_EVENT, CONSENT_KEY } from "@/components/consent/cookie-banner";
+import { site } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
 import { buildWhatsAppBrief, whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,7 @@ function readConsentDone(): boolean {
   return localStorage.getItem(CONSENT_KEY) !== null;
 }
 
-/** Desktop WhatsApp — after cookie choice, delayed so it doesn’t fight the banner */
+/** Plain wa.me link — no third-party chat script */
 export function FloatingWhatsApp() {
   const pathname = usePathname();
   const consentDone = useSyncExternalStore(subscribe, readConsentDone, () => false);
@@ -57,18 +58,19 @@ export function FloatingWhatsApp() {
     >
       <div
         className={cn(
-          "pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md bg-void px-3 py-1.5 text-xs font-medium text-white transition-opacity duration-200",
+          "pointer-events-none absolute bottom-full right-0 mb-2 max-w-[14rem] rounded-md bg-void px-3 py-2 text-xs font-medium text-white transition-opacity duration-200",
           showTip ? "opacity-100" : "opacity-0",
         )}
         role="tooltip"
       >
-        WhatsApp · ~15 min IST
+        Chat with {site.whatsappAgentName} — a real person, no bots.{" "}
+        {site.whatsappReplyPromise}
       </div>
       <Link
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label={`Chat with ${site.whatsappAgentName} on WhatsApp`}
         onClick={() => trackEvent("whatsapp_float_click", { path: pathname })}
         className="tap-target inline-flex size-12 items-center justify-center rounded-md bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 hover:bg-[#1ebe57]"
       >

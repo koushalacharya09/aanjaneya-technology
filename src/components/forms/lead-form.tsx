@@ -66,6 +66,8 @@ export function LeadForm({
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [intent, setIntent] = useState("New project");
+  const [whatsappOptIn, setWhatsappOptIn] = useState(false);
   const schema = schemaFor(formType);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -106,6 +108,31 @@ export function LeadForm({
     setSubmitting(true);
     setServerError(null);
     const attribution = readAttribution();
+    const noticeAt = new Date().toISOString();
+
+    try {
+      sessionStorage.setItem(
+        "aanjaneya_wa_optin",
+        whatsappOptIn ? "1" : "0",
+      );
+      sessionStorage.setItem(
+        "aanjaneya_notice_version",
+        site.privacyNoticeVersion,
+      );
+      sessionStorage.setItem("aanjaneya_consent_at", noticeAt);
+    } catch {
+      /* ignore */
+    }
+
+    const description = [
+      values.description?.trim(),
+      `Intent: ${intent}`,
+      whatsappOptIn
+        ? `WhatsApp opt-in: yes (notice ${site.privacyNoticeVersion} @ ${noticeAt})`
+        : "WhatsApp opt-in: no",
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     try {
       const response = await fetch("/api/leads", {
@@ -113,9 +140,13 @@ export function LeadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          description,
           ...attribution,
           formType: formType === "home" ? "contact" : formType,
           sourcePage: values.sourcePage || window.location.pathname,
+          whatsappOptIn,
+          intent,
+          noticeVersion: site.privacyNoticeVersion,
         }),
       });
       const payload = (await response.json()) as {
@@ -241,6 +272,20 @@ export function LeadForm({
         ) : null}
       </div>
 
+      <div className="space-y-2">
+        <Label htmlFor="intent">Intent</Label>
+        <select
+          id="intent"
+          className="flex h-12 w-full rounded-xl border border-border bg-white px-4 text-sm text-[#0A0F1C]"
+          value={intent}
+          onChange={(e) => setIntent(e.target.value)}
+        >
+          <option>New project</option>
+          <option>Partnership</option>
+          <option>Careers</option>
+        </select>
+      </div>
+
       <label className="flex items-start gap-3 text-sm text-muted">
         <Checkbox
           className="mt-0.5"
@@ -262,6 +307,18 @@ export function LeadForm({
       {errors.consent ? (
         <p className="text-caption text-danger">{errors.consent.message}</p>
       ) : null}
+
+      <label className="flex items-start gap-3 text-sm text-muted">
+        <Checkbox
+          className="mt-0.5"
+          checked={whatsappOptIn}
+          onCheckedChange={(checked) => setWhatsappOptIn(checked === true)}
+        />
+        <span>
+          Send me updates about my enquiry from Aanjaneya Technology on WhatsApp
+          (unticked by default). Reply STOP anytime to withdraw.
+        </span>
+      </label>
 
       {siteKey ? (
         <Turnstile

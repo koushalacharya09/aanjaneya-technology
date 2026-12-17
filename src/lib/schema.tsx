@@ -14,8 +14,11 @@ export function organizationSchema() {
     logo: absoluteUrl("/brand/logo.svg"),
     areaServed: [
       { "@type": "City", name: "Jaipur" },
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: "IN" },
+      { "@type": "Country", name: "US" },
+      { "@type": "Country", name: "GB" },
+      { "@type": "Country", name: "AE" },
+      { "@type": "Country", name: "AU" },
     ],
     ...(publicEmail() ? { email: publicEmail() } : {}),
     telephone: site.phoneE164,
@@ -54,8 +57,11 @@ export function localBusinessSchema() {
     },
     areaServed: [
       { "@type": "City", name: "Jaipur" },
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
+      { "@type": "Country", name: "IN" },
+      { "@type": "Country", name: "US" },
+      { "@type": "Country", name: "GB" },
+      { "@type": "Country", name: "AE" },
+      { "@type": "Country", name: "AU" },
     ],
     openingHoursSpecification: site.hours.map((block) => ({
       "@type": "OpeningHoursSpecification",
@@ -127,7 +133,7 @@ export function serviceSchema({
       "@type": "Organization",
       name: site.name,
     },
-    areaServed: ["Jaipur", "India", "Worldwide"],
+    areaServed: ["IN", "US", "GB", "AE", "AU", "Jaipur"],
   };
 }
 
