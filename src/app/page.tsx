@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { AbstractField } from "@/components/home/abstract-field";
 import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { LeadForm } from "@/components/forms/lead-form";
 import { KineticHeadline } from "@/components/motion/kinetic-text";
@@ -51,28 +50,27 @@ export default function HomePage() {
         ]}
       />
 
-      <section className="relative isolate min-h-[100svh] bg-void text-white">
-        <div className="grid min-h-[100svh] lg:grid-cols-12">
-          <Container className="relative z-10 flex flex-col justify-end pb-16 pt-[calc(var(--header-height)+3rem)] lg:col-span-7 lg:max-w-none">
-            <p className="max-w-xl text-sm text-white/70">{homeHero.eyebrow}</p>
-            <div className="mt-6">
-              <KineticHeadline text={homeHero.headline} className="text-white" />
-            </div>
-            <p className="mt-8 max-w-xl text-body-lg text-white/75">{homeHero.sub}</p>
-            <div className="mt-10 flex flex-wrap items-start gap-3">
-              <Button asChild variant="primary" size="lg">
-                <Link href={homeHero.primaryCta.href}>
-                  {homeHero.primaryCta.label}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <WhatsAppCta intent="Homepage" label="Chat on WhatsApp" showSla />
-            </div>
-          </Container>
-          <div className="relative hidden min-h-[40vh] lg:col-span-5 lg:block">
-            <AbstractField className="absolute inset-0 h-full w-full" />
+      <section className="relative isolate min-h-[100svh] overflow-hidden bg-void text-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(245,158,11,0.12),transparent_55%)]"
+          aria-hidden
+        />
+        <Container className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-[calc(var(--header-height)+3rem)]">
+          <p className="max-w-xl text-sm text-white/70">{homeHero.eyebrow}</p>
+          <div className="mt-6">
+            <KineticHeadline text={homeHero.headline} className="text-white" />
           </div>
-        </div>
+          <p className="mt-8 max-w-xl text-body-lg text-white/75">{homeHero.sub}</p>
+          <div className="mt-10 flex flex-wrap items-start gap-3">
+            <Button asChild variant="primary" size="lg">
+              <Link href={homeHero.primaryCta.href}>
+                {homeHero.primaryCta.label}
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+            <WhatsAppCta intent="Homepage" label="Chat on WhatsApp" showSla />
+          </div>
+        </Container>
       </section>
 
       <section className="border-b border-border py-8">
