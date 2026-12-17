@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { LeadForm } from "@/components/forms/lead-form";
+import { AiToolCards } from "@/components/home/ai-tool-cards";
 import { KineticHeadline } from "@/components/motion/kinetic-text";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -116,18 +117,14 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="border-t border-border section-y" id="assistant">
+      <section className="border-t border-border section-y scroll-mt-28" id="assistant-open">
         <Container>
           <p className="eyebrow">{homeAiTools.eyebrow}</p>
           <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeAiTools.title}</h2>
-          <div className="mt-12 grid gap-px border border-border bg-border md:grid-cols-3">
-            {homeAiTools.items.map((tool) => (
-              <Link key={tool.href} href={tool.href} className="bg-paper p-8">
-                <h3 className="text-h4 text-ink">{tool.title}</h3>
-                <p className="mt-3 text-sm text-muted">{tool.description}</p>
-              </Link>
-            ))}
-          </div>
+          <p className="mt-4 max-w-2xl text-sm text-muted">
+            AI covers basic site questions. Sales and scoping stay with a person on WhatsApp.
+          </p>
+          <AiToolCards />
         </Container>
       </section>
 
@@ -151,6 +148,13 @@ export default function HomePage() {
         <Container>
           <p className="eyebrow">{homeProof.eyebrow}</p>
           <h2 className="mt-4 max-w-[16ch] text-display text-ink">{homeProof.title}</h2>
+          <p className="mt-4 max-w-2xl text-sm text-muted">
+            Illustrative engagement patterns — not published client results. Same stories on{" "}
+            <Link href="/work" className="font-semibold text-saffron">
+              Work
+            </Link>
+            .
+          </p>
           <div className="mt-12 space-y-10">
             {homeProof.items.map((study) => (
               <article key={study.slug} className="border-t border-border pt-10">
@@ -167,15 +171,19 @@ export default function HomePage() {
                     <p className="text-xs font-semibold text-ink">Solution</p>
                     <p className="mt-2 text-sm text-muted">{study.approach}</p>
                   </div>
-                  <dl className="grid gap-2">
-                    {study.metrics.map((metric) => (
-                      <div key={metric.label} className="flex items-baseline justify-between gap-3 border border-border px-3 py-2">
-                        <dt className="text-xs text-muted">{metric.label}</dt>
-                        <dd className="text-sm font-semibold text-ink">{metric.value}</dd>
-                      </div>
+                  <ul className="space-y-2">
+                    <li className="text-xs font-semibold text-ink">Outcome focus</li>
+                    {study.outcomes.map((outcome) => (
+                      <li
+                        key={outcome}
+                        className="border border-border px-3 py-2 text-sm text-muted"
+                      >
+                        {outcome}
+                      </li>
                     ))}
-                  </dl>
+                  </ul>
                 </div>
+                <p className="mt-4 text-xs text-muted">{study.note}</p>
               </article>
             ))}
           </div>

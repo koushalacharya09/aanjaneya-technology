@@ -110,6 +110,11 @@ const nextConfig: NextConfig = {
         destination: "/jaipur",
         statusCode: 301,
       },
+      {
+        source: "/privacy",
+        destination: "/privacy-policy",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

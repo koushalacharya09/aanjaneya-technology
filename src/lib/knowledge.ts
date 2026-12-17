@@ -42,7 +42,7 @@ export function buildKnowledgeBase(): KnowledgeChunk[] {
   for (const study of caseStudies) {
     chunks.push({
       id: `case-${study.slug}`,
-      text: `Case (anonymized): ${study.title}. Problem: ${study.problem} Approach: ${study.approach} Metrics: ${study.metrics.map((m) => `${m.label} ${m.value}`).join("; ")}`,
+      text: `Illustrative pattern (not a published client result): ${study.title}. Problem: ${study.problem} Approach: ${study.approach} Outcome focus: ${study.outcomes.join("; ")}. ${study.note}`,
     });
   }
 

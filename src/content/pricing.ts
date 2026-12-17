@@ -1,38 +1,106 @@
-/** Indicative starting ranges — code calculates; LLM may only explain. */
+/** Indicative starting ranges — INR is source of truth; USD ≈ INR ÷ 83, rounded. */
+export const FX = {
+  inrPerUsd: 83,
+  label: "USD approx at ₹83 = $1, rounded",
+} as const;
+
+export function inrToUsdApprox(inr: number) {
+  const raw = inr / FX.inrPerUsd;
+  if (raw >= 5000) return Math.round(raw / 500) * 500;
+  if (raw >= 1000) return Math.round(raw / 100) * 100;
+  if (raw >= 200) return Math.round(raw / 50) * 50;
+  return Math.round(raw / 10) * 10;
+}
+
+function usdBand(inrMin: number, inrMax: number) {
+  return {
+    usdMin: inrToUsdApprox(inrMin),
+    usdMax: inrToUsdApprox(inrMax),
+  };
+}
+
 export const rateTable = {
-  currencyNote: "Indicative starting ranges. Not a quote. Final price follows a written scope.",
+  currencyNote: `Indicative starting ranges. Not a quote. ${FX.label}. Final price follows a written scope.`,
   models: [
     {
       id: "fixed",
       name: "Fixed scope",
       inr: "Starting from ₹1.5L",
-      usd: "From $2,000",
+      usd: `Approx $${inrToUsdApprox(150_000).toLocaleString("en-US")}`,
       note: "Bounded marketing site or single workflow. Changes are change-ordered.",
     },
     {
       id: "dedicated",
       name: "Dedicated team",
       inr: "Starting from ₹2.5L / month",
-      usd: "From $3,000 / month",
+      usd: `Approx $${inrToUsdApprox(250_000).toLocaleString("en-US")} / month`,
       note: "Named pod + your product owner. Backlog you reorder.",
     },
     {
       id: "retainer",
       name: "Retainer",
       inr: "Starting from ₹40k / month",
-      usd: "From $500 / month",
+      usd: `Approx $${inrToUsdApprox(40_000).toLocaleString("en-US")} / month`,
       note: "Live site or system capacity with a named owner.",
     },
   ],
   lineItems: [
-    { id: "brochure", label: "Brochure / marketing site (up to 8 pages)", inrMin: 80000, inrMax: 250000, usdMin: 1000, usdMax: 3000 },
-    { id: "marketing-cms", label: "Marketing site + CMS + SEO structure", inrMin: 150000, inrMax: 600000, usdMin: 2000, usdMax: 7500 },
-    { id: "ecommerce", label: "Ecommerce / catalogue with checkout or RFQ", inrMin: 300000, inrMax: 1500000, usdMin: 4000, usdMax: 18000 },
-    { id: "portal", label: "Custom portal / workflow software", inrMin: 800000, inrMax: 4000000, usdMin: 10000, usdMax: 50000 },
-    { id: "rag", label: "Internal RAG assistant (pilot)", inrMin: 250000, inrMax: 900000, usdMin: 3000, usdMax: 11000 },
-    { id: "automation", label: "WhatsApp / CRM automation slice", inrMin: 120000, inrMax: 500000, usdMin: 1500, usdMax: 6000 },
-    { id: "data-bi", label: "Data pipeline + BI dashboard", inrMin: 200000, inrMax: 800000, usdMin: 2500, usdMax: 10000 },
-    { id: "seo-retainer", label: "SEO / content retainer (monthly)", inrMin: 40000, inrMax: 150000, usdMin: 500, usdMax: 1800 },
+    {
+      id: "brochure",
+      label: "Brochure / marketing site (up to 8 pages)",
+      inrMin: 80_000,
+      inrMax: 250_000,
+      ...usdBand(80_000, 250_000),
+    },
+    {
+      id: "marketing-cms",
+      label: "Marketing site + CMS + SEO structure",
+      inrMin: 150_000,
+      inrMax: 600_000,
+      ...usdBand(150_000, 600_000),
+    },
+    {
+      id: "ecommerce",
+      label: "Ecommerce / catalogue with checkout or RFQ",
+      inrMin: 300_000,
+      inrMax: 1_500_000,
+      ...usdBand(300_000, 1_500_000),
+    },
+    {
+      id: "portal",
+      label: "Custom portal / workflow software",
+      inrMin: 800_000,
+      inrMax: 4_000_000,
+      ...usdBand(800_000, 4_000_000),
+    },
+    {
+      id: "rag",
+      label: "Internal RAG assistant (pilot)",
+      inrMin: 250_000,
+      inrMax: 900_000,
+      ...usdBand(250_000, 900_000),
+    },
+    {
+      id: "automation",
+      label: "WhatsApp / CRM automation slice",
+      inrMin: 120_000,
+      inrMax: 500_000,
+      ...usdBand(120_000, 500_000),
+    },
+    {
+      id: "data-bi",
+      label: "Data pipeline + BI dashboard",
+      inrMin: 200_000,
+      inrMax: 800_000,
+      ...usdBand(200_000, 800_000),
+    },
+    {
+      id: "seo-retainer",
+      label: "SEO / content retainer (monthly)",
+      inrMin: 40_000,
+      inrMax: 150_000,
+      ...usdBand(40_000, 150_000),
+    },
   ],
 } as const;
 

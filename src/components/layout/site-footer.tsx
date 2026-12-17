@@ -38,10 +38,10 @@ export function SiteFooter() {
               <Logo variant="full" tone="light" size="lg" href="" className="relative z-[1]" />
             </Link>
             <p className="mt-7 max-w-sm text-body-lg font-semibold tracking-tight text-white">
-              {site.tagline}
+              {site.shortName}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
-              {site.description}
+              {site.supportingLine}
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
               {site.officesLine}

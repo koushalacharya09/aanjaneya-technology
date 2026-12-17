@@ -105,7 +105,7 @@ export const media = {
   },
   industryLogistics: {
     src: `/media/brand/logistics-abstract.svg`,
-    alt: "Abstract logistics and ecommerce routes graphic",
+    alt: "Abstract logistics lanes and ecommerce fulfilment graphic — not a factory floor",
   },
   industryRetail: {
     src: `${L}/19-SM820920.jpg`,

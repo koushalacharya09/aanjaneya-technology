@@ -28,7 +28,7 @@ export const keywordMap = {
     primary: "software development case studies India",
     title: "Work & Proof | Aanjaneya Technology",
     description:
-      "Anonymized case studies with defended metrics. Named clients publish only with written permission.",
+      "Illustrative engagement patterns for websites, automation and data. Named clients publish only with written permission.",
   },
   trust: {
     primary: "software vendor NDA IP security India",

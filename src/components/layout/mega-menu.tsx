@@ -62,15 +62,28 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
 
           return (
             <NavigationMenu.Item key={item.href} value={item.label}>
-              <NavigationMenu.Trigger
-                className={cn(
-                  "group tap-target inline-flex items-center gap-1 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
-                  linkClass,
-                )}
-              >
-                {item.label}
-                <ChevronDown className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-              </NavigationMenu.Trigger>
+              <div className="flex items-center">
+                <NavigationMenu.Link asChild>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      "tap-target inline-flex items-center rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                      linkClass,
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </NavigationMenu.Link>
+                <NavigationMenu.Trigger
+                  aria-label={`Open ${item.label} menu`}
+                  className={cn(
+                    "group tap-target inline-flex items-center rounded-md px-1.5 py-2 text-sm font-medium transition-colors",
+                    linkClass,
+                  )}
+                >
+                  <ChevronDown className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </NavigationMenu.Trigger>
+              </div>
               <NavigationMenu.Content className="absolute top-full left-0 pt-3 data-[motion=from-end]:animate-in data-[motion=from-start]:animate-in data-[motion=to-end]:animate-out data-[motion=to-start]:animate-out">
                 <motion.div
                   initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -137,7 +150,7 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
                             Honest feedback on speed, SEO basics, and conversion gaps—no sales pitch.
                           </p>
                           <Link
-                            href="/free-website-audit"
+                            href="/audit"
                             className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-saffron-deep hover:underline"
                           >
                             Start audit

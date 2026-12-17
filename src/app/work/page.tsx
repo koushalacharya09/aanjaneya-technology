@@ -21,11 +21,12 @@ export default function WorkPage() {
         <Container>
           <p className="eyebrow text-saffron">Work · Proof</p>
           <h1 className="mt-4 max-w-4xl text-display text-white">
-            Anonymized outcomes. Named clients when permitted.
+            Illustrative patterns. Named clients when permitted.
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-white/70">
-            We do not invent logos. These studies use metrics we can defend. Ask for a
-            comparable outline on WhatsApp.
+            We do not invent logos or percentage results. These cards show how we
+            typically structure engagements. Ask on WhatsApp for a comparable outline
+            for your brief.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="primary" size="lg">
@@ -56,15 +57,20 @@ export default function WorkPage() {
                   <p className="text-xs text-muted">{study.note}</p>
                 </div>
                 <div className="lg:col-span-6">
-                  <p className="text-sm font-semibold text-ink">Result</p>
-                  <dl className="mt-3 grid gap-3 sm:grid-cols-3">
-                    {study.metrics.map((metric) => (
-                      <div key={metric.label} className="border border-border p-4">
-                        <dt className="text-xs text-muted">{metric.label}</dt>
-                        <dd className="mt-2 text-h3 text-ink">{metric.value}</dd>
-                      </div>
+                  <p className="text-sm font-semibold text-ink">Outcome focus</p>
+                  <ul className="mt-3 space-y-3">
+                    {study.outcomes.map((outcome) => (
+                      <li
+                        key={outcome}
+                        className="border border-border px-4 py-3 text-sm text-muted"
+                      >
+                        {outcome}
+                      </li>
                     ))}
-                  </dl>
+                  </ul>
+                  <p className="mt-4 text-xs text-muted">
+                    Stack: {study.stack.join(" · ")}
+                  </p>
                 </div>
               </div>
             </article>

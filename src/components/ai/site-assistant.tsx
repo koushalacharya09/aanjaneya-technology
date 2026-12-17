@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type Msg = { role: "user" | "assistant"; text: string };
+
+const OPEN_EVENT = "aanjaneya:open-assistant";
 
 export function SiteAssistant() {
   const [open, setOpen] = useState(false);
@@ -17,9 +19,23 @@ export function SiteAssistant() {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
-      text: "Ask about services, process, or indicative pricing bands. I only answer from published materials — no invented quotes.",
+      text: "Ask basic questions about services, process, or published price bands. I only answer from site materials — no invented quotes. Sales and scoping go to WhatsApp with a person.",
     },
   ]);
+
+  useEffect(() => {
+    const openPanel = () => setOpen(true);
+    const onHash = () => {
+      if (window.location.hash === "#assistant-open") openPanel();
+    };
+    window.addEventListener(OPEN_EVENT, openPanel);
+    window.addEventListener("hashchange", onHash);
+    onHash();
+    return () => {
+      window.removeEventListener(OPEN_EVENT, openPanel);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
 
   async function send() {
     const message = input.trim();

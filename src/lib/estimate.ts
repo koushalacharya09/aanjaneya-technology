@@ -48,7 +48,7 @@ export function estimateFromBrief(brief: string) {
     usdMin,
     usdMax,
     label: rateTable.currencyNote,
-    explanation: `Mapped your brief to ${matched.map((m) => m.label).join("; ")}. Ranges come from our rate table — indicative, not a quote.`,
+    explanation: `Mapped your brief to ${matched.map((m) => m.label).join("; ")}. Ranges come from our rate table (USD approx at ₹83 = $1) — indicative, not a quote.`,
   };
 }
 

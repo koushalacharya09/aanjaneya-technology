@@ -1,51 +1,52 @@
+/** Illustrative engagement patterns only — no invented % results. */
 export const caseStudies = [
   {
     slug: "export-catalogue-rfq",
-    label: "Anonymized · Textiles / exports",
+    label: "Illustrative pattern · Textiles / exports",
     title: "Catalogue + RFQ flow for an export seller",
     problem:
       "Buyers landed on a brochure site, then asked for specs on WhatsApp with no structure. Quotes took days and duplicates piled up.",
     approach:
-      "Rebuilt the public catalogue, added a typed RFQ form, and routed every submission into WhatsApp with SKU, market, and quantity already filled.",
+      "Rebuild the public catalogue, add a typed RFQ form, and route every submission into WhatsApp with SKU, market, and quantity already filled.",
     stack: ["Next.js", "WhatsApp handoff", "CRM stub", "Search Console"],
-    metrics: [
-      { label: "Qualified enquiries / month", value: "+38%" },
-      { label: "Time to first sales reply", value: "−62%" },
-      { label: "Incomplete RFQs", value: "−41%" },
+    outcomes: [
+      "Structured RFQ instead of scattered chat threads",
+      "SKU, market, and quantity captured before sales replies",
+      "One path a sales owner can follow up",
     ],
-    note: "Client named on request with written permission.",
+    note: "Illustrative pattern — not a published client result or guaranteed outcome. Named case studies appear only with written permission.",
   },
   {
     slug: "ops-lead-routing",
-    label: "Anonymized · Multi-location services",
-    title: "Lead routing that stopped the shared inbox chaos",
+    label: "Illustrative pattern · Multi-location services",
+    title: "Lead routing that stops shared-inbox chaos",
     problem:
-      "Website, ads, and WhatsApp all dumped into one group chat. Nobody owned follow-up; warm leads went cold after festivals.",
+      "Website, ads, and WhatsApp all dump into one group chat. Nobody owns follow-up; warm leads go cold after festivals.",
     approach:
-      "Unified capture, tagged source page, auto-assigned owner by city, and a WhatsApp follow-up template tied to the original brief.",
+      "Unify capture, tag the source page, auto-assign an owner by city, and send a WhatsApp follow-up tied to the original brief.",
     stack: ["Forms API", "WhatsApp", "Sheets + CRM", "GA4 events"],
-    metrics: [
-      { label: "Leads touched in <15 min", value: "91%" },
-      { label: "Duplicate conversations", value: "−54%" },
-      { label: "Proposal cycle time", value: "−29%" },
+    outcomes: [
+      "Every lead has a named owner",
+      "Source page travels with the handoff",
+      "Fewer duplicate conversations in one group",
     ],
-    note: "Metrics from a 90-day window after launch.",
+    note: "Illustrative pattern — not a published client result or guaranteed outcome.",
   },
   {
     slug: "internal-rag-ops",
-    label: "Anonymized · Operations / knowledge",
+    label: "Illustrative pattern · Operations / knowledge",
     title: "Internal RAG assistant over SOPs and rate cards",
     problem:
-      "Coordinators asked the same policy and pricing questions all day. Wrong answers reached customers before a supervisor could correct them.",
+      "Coordinators ask the same policy and pricing questions all day. Wrong answers can reach customers before a supervisor corrects them.",
     approach:
-      "Grounded Q&A on approved PDFs and sheets, confidence thresholds, human escalation, and an audit log of every answer source.",
+      "Ground Q&A on approved PDFs and sheets, set confidence thresholds, escalate to humans, and keep an audit log of every answer source.",
     stack: ["Retrieval over private docs", "Access control", "Eval set", "Override queue"],
-    metrics: [
-      { label: "Repeat internal queries handled", value: "67%" },
-      { label: "Escalations with source cited", value: "100%" },
-      { label: "Customer-facing hallucinations in pilot", value: "0" },
+    outcomes: [
+      "Answers cite approved sources",
+      "Uncertain queries escalate to staff",
+      "Stays internal until evals pass",
     ],
-    note: "Pilot stayed internal; no public chatbot.",
+    note: "Illustrative pattern for an internal pilot — not a public chatbot claim.",
   },
 ] as const;
 

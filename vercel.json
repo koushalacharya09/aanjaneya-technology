@@ -10,6 +10,11 @@
       "source": "/locations/jaipur",
       "destination": "/jaipur",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ]
 }

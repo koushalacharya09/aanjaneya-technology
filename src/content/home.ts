@@ -9,7 +9,7 @@ import {
 } from "@/content/pricing";
 
 export const homeHero = {
-  eyebrow: site.tagline,
+  eyebrow: "Websites · Software · AI · Data — from Jaipur",
   headline: "Engineering digital growth for ambitious businesses.",
   sub: site.supportingLine,
   primaryCta: { label: "Get a free AI website audit", href: "/audit" },
@@ -44,8 +44,9 @@ export const homeAiTools = {
     },
     {
       title: "Grounded assistant",
-      description: "Answers only from published materials. Handoff to WhatsApp.",
-      href: "#assistant",
+      description:
+        "Site Q&A from published materials only. Opens the chat widget — sales stays on WhatsApp with a person.",
+      href: "#assistant-open",
     },
   ],
 } as const;
@@ -58,7 +59,7 @@ export const homeProcess = {
 
 export const homeProof = {
   eyebrow: "Work",
-  title: "Problem → Solution → Result",
+  title: "Problem → Solution → Outcome",
   items: caseStudies,
 } as const;
 
@@ -99,24 +100,24 @@ export const homeFaq = {
         "Jaipur is headquarters. We deliver across India and to UK, EU, US and Middle East buyers with a scheduled overlap.",
     },
     {
-      question: "How fast is WhatsApp?",
+      question: "AI assistant or a real person?",
       answer:
-        "Mon–Sat 10:00–19:00 IST we aim to reply within 15 minutes to website briefs. A real person — not a bot — handles sales chat.",
+        "The on-site AI answers basic questions from published materials only. Sales, scoping, and WhatsApp follow-up are handled by a real person — not a bot. Mon–Sat 10:00–19:00 IST we aim to reply within 15 minutes.",
     },
     {
       question: "Are the prices on the site final quotes?",
       answer:
-        "No. They are indicative starting bands from our rate table. A proposal follows a written scope.",
+        "No. They are indicative starting bands from our rate table (USD approx at ₹83 = $1). A proposal follows a written scope.",
     },
     {
       question: "Do you show client logos?",
       answer:
-        "Only with permission. Until then we publish anonymized case studies with metrics we can defend.",
+        "Only with written permission. Until then we publish illustrative engagement patterns — not claimed client results.",
     },
     {
       question: "Will the AI assistant invent a price?",
       answer:
-        "No. It answers from published materials only and hands off to WhatsApp for scoped numbers.",
+        "No. It answers from published materials only and hands off to WhatsApp for a scoped number from a person.",
     },
   ],
 } as const;
