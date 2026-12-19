@@ -46,7 +46,7 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "tap-target inline-flex items-center rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                      "tap-target inline-flex items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
                       linkClass,
                     )}
                   >
@@ -67,7 +67,7 @@ export function MegaMenu({ tone = "dark" }: MegaMenuProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "tap-target inline-flex items-center rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                      "tap-target inline-flex items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
                       linkClass,
                     )}
                   >

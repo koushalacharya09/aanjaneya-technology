@@ -168,6 +168,12 @@ export const keywordMap = {
     },
   },
   insightsBySlug: {
+    "website-development-cost-jaipur-2026": {
+      primary: "website development cost in Jaipur 2026",
+      title: "Website Development Cost in Jaipur (2026) | Aanjaneya Technology",
+      description:
+        "Real 2026 website pricing bands in Jaipur for business sites, CMS, export catalogues, ecommerce, and custom portals—plus common quote traps to avoid.",
+    },
     "website-development-cost-india-2026": {
       primary: "website development cost in India 2026",
       title: "Website Development Cost in India 2026 | Aanjaneya Technology",

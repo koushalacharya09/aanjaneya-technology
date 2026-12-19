@@ -76,7 +76,7 @@ export default async function InsightPage({ params }: Props) {
                 Services
               </Link>
               {" · "}
-              <Link href="/locations/jaipur" className="underline">
+              <Link href="/jaipur" className="underline">
                 Jaipur
               </Link>
               {" · "}

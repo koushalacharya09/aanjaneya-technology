@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
@@ -27,32 +27,51 @@ export default function AuditPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [audit, setAudit] = useState<AuditResult | null>(null);
+  const autoRan = useRef(false);
 
-  async function run() {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/audit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, email, whatsappOptIn: optIn }),
-      });
-      const data = (await res.json()) as {
-        ok: boolean;
-        audit?: AuditResult;
-        error?: string;
-      };
-      if (!data.ok || !data.audit) {
-        setError(data.error ?? "Audit failed");
-      } else {
-        setAudit(data.audit);
+  const runForUrl = useCallback(
+    async (targetUrl: string, targetEmail: string, targetOptIn: boolean) => {
+      if (!targetUrl.trim()) return;
+      setBusy(true);
+      setError(null);
+      try {
+        const res = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url: targetUrl.trim(),
+            email: targetEmail,
+            whatsappOptIn: targetOptIn,
+          }),
+        });
+        const data = (await res.json()) as {
+          ok: boolean;
+          audit?: AuditResult;
+          error?: string;
+        };
+        if (!data.ok || !data.audit) {
+          setError(data.error ?? "Audit failed");
+        } else {
+          setAudit(data.audit);
+        }
+      } catch {
+        setError("Network error. Please retry.");
+      } finally {
+        setBusy(false);
       }
-    } catch {
-      setError("Network error");
-    } finally {
-      setBusy(false);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (autoRan.current) return;
+    const param = new URLSearchParams(window.location.search).get("url");
+    if (param && param.trim()) {
+      autoRan.current = true;
+      setUrl(param.trim());
+      void runForUrl(param.trim(), "", false);
     }
-  }
+  }, [runForUrl]);
 
   const wa =
     audit &&
@@ -67,13 +86,14 @@ export default function AuditPage() {
     <>
       <section className="section-ink section-y">
         <Container>
-          <p className="eyebrow text-saffron">Free AI website audit</p>
-          <h1 className="mt-4 max-w-3xl text-display text-white">
-            Paste a URL. Get performance, SEO and accessibility scores.
+          <p className="eyebrow text-saffron">Free Website Audit</p>
+          <h1 className="mt-4 max-w-3xl text-h1 text-white">
+            Check your website speed, SEO, and accessibility in seconds.
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-white/70">
-            Powered by PageSpeed where available. Full annotated brief unlocks after
-            WhatsApp or email. Not a redesign proposal.
+            Pulls live Google PageSpeed mobile signals for your URL. Want a human
+            teardown with priority fixes? Send the result straight to our Jaipur
+            WhatsApp desk.
           </p>
         </Container>
       </section>
@@ -85,11 +105,11 @@ export default function AuditPage() {
               id="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example.com"
+              placeholder="https://yourcompany.com"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email (optional, unlocks follow-up)</Label>
+            <Label htmlFor="email">Email (optional, for a written follow-up)</Label>
             <Input
               id="email"
               type="email"
@@ -106,13 +126,18 @@ export default function AuditPage() {
             />
             Send me updates about my enquiry from Aanjaneya Technology on WhatsApp
           </label>
-          <Button type="button" size="lg" onClick={run} disabled={busy || !url.trim()}>
-            {busy ? "Running…" : "Run free audit"}
+          <Button
+            type="button"
+            size="lg"
+            onClick={() => void runForUrl(url, email, optIn)}
+            disabled={busy || !url.trim()}
+          >
+            {busy ? "Checking live PageSpeed signals…" : "Run free audit"}
           </Button>
           {error ? <p className="text-sm text-danger">{error}</p> : null}
           {audit ? (
-            <div className="space-y-4 border border-border p-6">
-              <p className="text-sm text-muted">{audit.url}</p>
+            <div className="space-y-4 rounded-lg border border-border bg-surface-elevated/40 p-6">
+              <p className="text-sm font-medium text-ink">{audit.url}</p>
               <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
                   ["Performance", audit.performance],
@@ -120,7 +145,7 @@ export default function AuditPage() {
                   ["Accessibility", audit.accessibility],
                   ["Best practices", audit.bestPractices],
                 ].map(([label, value]) => (
-                  <div key={label as string} className="border border-border p-3">
+                  <div key={label as string} className="rounded-md border border-border bg-paper p-3">
                     <dt className="text-xs text-muted">{label}</dt>
                     <dd className="mt-1 text-h3 text-ink">{value ?? "—"}</dd>
                   </div>
@@ -132,9 +157,9 @@ export default function AuditPage() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex text-sm font-semibold text-saffron"
+                  className="inline-flex text-sm font-semibold text-saffron hover:underline"
                 >
-                  Unlock full brief on WhatsApp
+                  Send scores to WhatsApp for a human review →
                 </a>
               ) : null}
             </div>
@@ -142,7 +167,7 @@ export default function AuditPage() {
           <div className="flex flex-wrap gap-3 pt-4">
             <WhatsAppCta intent="Audit page" />
             <Button asChild variant="secondary">
-              <Link href="/estimate">Cost estimator</Link>
+              <Link href="/estimate">Project cost estimator</Link>
             </Button>
           </div>
         </Container>

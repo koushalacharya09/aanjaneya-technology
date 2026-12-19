@@ -1,15 +1,23 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import {
+  jaipurServices,
+  type JaipurServiceSlug,
+} from "@/content/jaipur-services";
 import { jaipurServiceSlugs } from "@/content/pricing";
 import { getService } from "@/content/services";
-import { keywordMap } from "@/content/seo/keyword-map";
-import { site } from "@/content/site";
 import { createMetadata } from "@/lib/seo";
-import { breadcrumbSchema, JsonLd, serviceSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  JsonLd,
+  serviceSchema,
+} from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,14 +28,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   if (!(jaipurServiceSlugs as readonly string[]).includes(slug)) return {};
-  const service = getService(slug);
-  if (!service) return {};
-  const keyword =
-    keywordMap.servicesBySlug[slug as keyof typeof keywordMap.servicesBySlug] ??
-    service.name;
+  const local = jaipurServices[slug as JaipurServiceSlug];
+  if (!local) return {};
   return createMetadata({
-    title: `${service.name} in Jaipur | ${site.name}`,
-    description: `${service.summary} Delivered from Jaipur HQ with WhatsApp-first follow-up. Keyword focus: ${keyword}.`,
+    title: local.metaTitle,
+    description: local.metaDescription,
     path: `/services/${slug}/jaipur`,
   });
 }
@@ -36,12 +41,13 @@ export default async function ServiceJaipurPage({ params }: Props) {
   const { slug } = await params;
   if (!(jaipurServiceSlugs as readonly string[]).includes(slug)) notFound();
   const service = getService(slug);
-  if (!service) notFound();
+  const local = jaipurServices[slug as JaipurServiceSlug];
+  if (!service || !local) notFound();
 
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Jaipur", path: "/jaipur" },
-    { name: service.name, path: `/services/${slug}/jaipur` },
+    { name: `${service.name} in Jaipur`, path: `/services/${slug}/jaipur` },
   ];
 
   return (
@@ -51,51 +57,150 @@ export default async function ServiceJaipurPage({ params }: Props) {
           breadcrumbSchema(crumbs),
           serviceSchema({
             name: `${service.name} in Jaipur`,
-            description: service.summary,
+            description: local.metaDescription,
             path: `/services/${slug}/jaipur`,
           }),
+          faqSchema(local.faqs),
         ]}
       />
+
       <section className="section-ink section-y">
-        <Container>
-          <p className="eyebrow text-saffron">Jaipur</p>
-          <h1 className="mt-4 max-w-3xl text-h1 text-white">
-            {service.name} in Jaipur
-          </h1>
-          <p className="mt-5 max-w-2xl text-body-lg text-white/70">{service.heroSub}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <Container className="relative z-10">
+          <p className="eyebrow text-saffron">{local.eyebrow}</p>
+          <h1 className="mt-4 max-w-4xl text-h1 text-white">{local.h1}</h1>
+          <p className="mt-5 max-w-2xl text-body-lg text-white/75">
+            {local.heroSub}
+          </p>
+          <div className="mt-8 flex flex-wrap items-start gap-3">
             <Button asChild variant="primary" size="lg">
-              <Link href="/audit">Get a free AI website audit</Link>
+              <Link href="/audit">
+                Get a free website audit
+                <ArrowRight className="size-4" />
+              </Link>
             </Button>
-            <WhatsAppCta intent={service.name} service={service.name} city="Jaipur" />
+            <WhatsAppCta
+              intent={`${service.name} (Jaipur)`}
+              service={service.name}
+              city="Jaipur"
+              showSla
+            />
             <Button asChild variant="outlineDark" size="lg">
-              <Link href={`/services/${slug}`}>National / global page</Link>
+              <Link href={`/services/${slug}`}>Full capability overview</Link>
             </Button>
           </div>
         </Container>
       </section>
+
       <section className="section-paper section-y">
-        <Container className="max-w-3xl space-y-4">
-          <p className="text-body-lg text-muted">
-            This Jaipur page is for local search intent. Delivery still follows our global
-            models when you sell outside the city. See{" "}
-            <Link href="/estimate" className="underline">
-              starting price bands
-            </Link>{" "}
-            and{" "}
-            <Link href="/locations/jaipur" className="underline">
-              the long-form Jaipur market note
-            </Link>
-            .
-          </p>
-          <ul className="space-y-2">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
+            <p className="eyebrow">Built for Jaipur</p>
+            <h2 className="text-h2 text-ink">
+              How we deliver {service.name.toLowerCase()} from Jaipur
+            </h2>
+            {local.localContext.map((paragraph, index) => (
+              <p key={index} className="text-base leading-relaxed text-muted">
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="pt-4">
+              <h3 className="text-h4 text-ink">Jaipur sectors we focus on</h3>
+              <ul className="mt-4 space-y-2.5">
+                {local.sectors.map((sector) => (
+                  <li
+                    key={sector}
+                    className="flex items-start gap-2.5 text-sm text-muted"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 size-4 shrink-0 text-saffron"
+                      aria-hidden
+                    />
+                    <span>{sector}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-4 lg:col-span-5">
+            <p className="eyebrow">Typical Scopes & Ranges</p>
+            {local.typicalScopes.map((scope) => (
+              <div
+                key={scope.title}
+                className="rounded-lg border border-border bg-paper p-6"
+              >
+                <h3 className="text-h4 text-ink">{scope.title}</h3>
+                <p className="mt-1.5 text-sm font-semibold text-saffron">
+                  {scope.band}
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  {scope.detail}
+                </p>
+              </div>
+            ))}
+            <div className="rounded-lg border border-border bg-surface-elevated/40 p-5 text-xs text-muted">
+              Indicative bands only. Run our{" "}
+              <Link href="/estimate" className="font-semibold text-saffron underline">
+                Cost Estimator
+              </Link>{" "}
+              or read the{" "}
+              <Link
+                href="/insights/website-development-cost-jaipur-2026"
+                className="font-semibold text-saffron underline"
+              >
+                Jaipur 2026 cost guide
+              </Link>
+              .
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-border bg-paper section-y">
+        <Container>
+          <p className="eyebrow">Deliverables</p>
+          <h2 className="mt-3 text-h2 text-ink">What is included</h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {service.deliverables.items.map((item) => (
-              <li key={item.name} className="border border-border p-4">
+              <li key={item.name} className="rounded-lg border border-border p-5">
                 <p className="font-semibold text-ink">{item.name}</p>
-                <p className="mt-1 text-sm text-muted">{item.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {item.description}
+                </p>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-border bg-paper section-y">
+        <Container className="max-w-3xl">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="mt-3 text-h2 text-ink">
+            Common questions in Jaipur
+          </h2>
+          <div className="mt-8 divide-y divide-border border-y border-border">
+            {local.faqs.map((faq) => (
+              <details key={faq.question} className="py-1">
+                <summary className="cursor-pointer list-none py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                </summary>
+                <p className="pb-4 text-sm leading-relaxed text-muted">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/jaipur"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-saffron hover:underline"
+            >
+              Back to Jaipur Headquarters Hub
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </Container>
       </section>
     </>

@@ -231,6 +231,11 @@ export type IndustrySlug = (typeof industries)[number]["slug"];
 
 export const insightLinks = [
   {
+    slug: "website-development-cost-jaipur-2026",
+    label: "Website development cost in Jaipur, 2026",
+    description: "Real Jaipur price bands, timelines and quote traps.",
+  },
+  {
     slug: "website-development-cost-india-2026",
     label: "Website development cost in India, 2026",
     description: "Ranges, exclusions and how to compare quotes.",
@@ -281,6 +286,8 @@ export const primaryNav = [
       description: industry.hoverSolution,
     })),
   },
+  { label: "Work", href: "/work" },
+  { label: "Jaipur", href: "/jaipur" },
   {
     label: "Insights",
     href: "/insights",
@@ -290,9 +297,7 @@ export const primaryNav = [
       description: article.description,
     })),
   },
-  { label: "Global Delivery", href: "/global-delivery" },
   { label: "About", href: "/about" },
-  { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

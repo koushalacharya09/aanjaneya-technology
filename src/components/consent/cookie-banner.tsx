@@ -61,12 +61,19 @@ export function CookieBanner() {
       ) : null}
 
       {showBanner ? (
-        <div className="fixed inset-x-4 bottom-[calc(var(--mobile-cta-height)+1rem)] z-50 mx-auto max-w-xl rounded-md border border-border bg-white p-5 shadow-lift md:inset-x-auto md:bottom-6 md:right-6 lg:bottom-6">
-          <p className="text-sm font-semibold text-ink">Cookies & analytics</p>
-          <p className="mt-2 text-sm text-muted">
-            We use essential cookies to run the site. Analytics (GA4 / Clarity)
-            load only if you accept. See our{" "}
-            <a href="/privacy-policy" className="underline">
+        <div
+          role="dialog"
+          aria-label="Cookie preferences"
+          className="fixed inset-x-4 bottom-[calc(var(--mobile-cta-height)+1rem)] z-50 mx-auto max-w-md rounded-lg border border-white/15 bg-[#0E1526]/95 p-5 text-white shadow-lift backdrop-blur-md md:inset-x-auto md:bottom-6 md:right-6 lg:bottom-6"
+        >
+          <p className="text-sm font-semibold text-white">Cookies & analytics</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+            We use essential cookies to run the site. Optional analytics load only
+            with your consent. Read our{" "}
+            <a
+              href="/privacy-policy"
+              className="font-medium text-saffron underline underline-offset-4 hover:text-white"
+            >
               Privacy Policy
             </a>
             .
@@ -75,13 +82,15 @@ export function CookieBanner() {
             <Button
               type="button"
               variant="primary"
+              size="sm"
               onClick={() => choose("accepted")}
             >
               Accept
             </Button>
             <Button
               type="button"
-              variant="secondary"
+              variant="outlineDark"
+              size="sm"
               onClick={() => choose("rejected")}
             >
               Reject non-essential

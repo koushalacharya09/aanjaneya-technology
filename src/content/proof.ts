@@ -1,78 +1,81 @@
-/** Illustrative engagement patterns only — no invented % results. */
+/** Reference system blueprints — no fabricated client metrics or logos. */
 export const caseStudies = [
   {
     slug: "export-catalogue-rfq",
-    label: "Illustrative pattern · Textiles / exports",
-    title: "Catalogue + RFQ flow for an export seller",
+    label: "Reference architecture · Textiles & exports",
+    title: "Structured export catalogue & WhatsApp RFQ flow",
     problem:
-      "Buyers landed on a brochure site, then asked for specs on WhatsApp with no structure. Quotes took days and duplicates piled up.",
+      "International and wholesale buyers browse a static brochure site, then message on WhatsApp without SKU, MOQ, or destination details. Sales teams waste days chasing basic specs.",
     approach:
-      "Rebuild the public catalogue, add a typed RFQ form, and route every submission into WhatsApp with SKU, market, and quantity already filled.",
-    stack: ["Next.js", "WhatsApp handoff", "CRM stub", "Search Console"],
+      "We build a fast searchable product catalogue with spec sheets and a typed RFQ form. Every enquiry arrives on WhatsApp and in your CRM with product code, quantity, and market already filled.",
+    stack: ["Next.js", "Typed RFQ Form", "WhatsApp Routing", "Search Console"],
+    flow: ["Buyer picks SKUs", "Structured RFQ form", "Instant WhatsApp + CRM brief"],
     outcomes: [
-      "Structured RFQ instead of scattered chat threads",
-      "SKU, market, and quantity captured before sales replies",
-      "One path a sales owner can follow up",
+      "Clean enquiries with SKU, quantity, and destination upfront",
+      "Faster quoting because sales stops chasing missing specs",
+      "Zero lost threads across personal phones",
     ],
-    note: "Illustrative pattern — not a published client result or guaranteed outcome. Named case studies appear only with written permission.",
+    note: "Reference architecture based on how we structure export builds. Named client work is shared only with written permission.",
   },
   {
     slug: "ops-lead-routing",
-    label: "Illustrative pattern · Multi-location services",
-    title: "Lead routing that stops shared-inbox chaos",
+    label: "Reference architecture · Multi-city services",
+    title: "Unified lead capture & city-wise follow-up desk",
     problem:
-      "Website, ads, and WhatsApp all dump into one group chat. Nobody owns follow-up; warm leads go cold after festivals.",
+      "Website forms, ad leads, and WhatsApp chats land in one noisy group. Nobody knows who owns a lead, and warm enquiries go cold during peak seasons.",
     approach:
-      "Unify capture, tag the source page, auto-assign an owner by city, and send a WhatsApp follow-up tied to the original brief.",
-    stack: ["Forms API", "WhatsApp", "Sheets + CRM", "GA4 events"],
+      "We route every website and ad enquiry through one API, attach the exact landing page and UTM source, assign a city owner automatically, and trigger a structured WhatsApp handoff.",
+    stack: ["Forms API", "WhatsApp Desk", "CRM / Sheets Sync", "GA4 Attribution"],
+    flow: ["Web / Ad enquiry", "Auto-tag & city routing", "Named owner replies in <15m"],
     outcomes: [
-      "Every lead has a named owner",
-      "Source page travels with the handoff",
-      "Fewer duplicate conversations in one group",
+      "Clear ownership on every incoming enquiry",
+      "Full source-page context carried into the sales chat",
+      "No duplicate follow-ups or dropped leads",
     ],
-    note: "Illustrative pattern — not a published client result or guaranteed outcome.",
+    note: "Reference architecture showing our standard lead-routing setup.",
   },
   {
     slug: "internal-rag-ops",
-    label: "Illustrative pattern · Operations / knowledge",
-    title: "Internal RAG assistant over SOPs and rate cards",
+    label: "Reference architecture · Internal operations AI",
+    title: "Private SOP & rate-card assistant for operations teams",
     problem:
-      "Coordinators ask the same policy and pricing questions all day. Wrong answers can reach customers before a supervisor corrects them.",
+      "Coordinators and new hires repeatedly ask managers about policies, rate cards, and process exceptions. Outdated answers slip into customer replies.",
     approach:
-      "Ground Q&A on approved PDFs and sheets, set confidence thresholds, escalate to humans, and keep an audit log of every answer source.",
-    stack: ["Retrieval over private docs", "Access control", "Eval set", "Override queue"],
+      "We index only approved internal PDFs and sheets, require source citations on every answer, block price or contract invention, and escalate low-confidence queries to a supervisor.",
+    stack: ["Private Doc Retrieval", "Role Access", "Eval Test Set", "Human Escalation"],
+    flow: ["Staff question", "Approved SOP lookup", "Cited answer or human handoff"],
     outcomes: [
-      "Answers cite approved sources",
-      "Uncertain queries escalate to staff",
-      "Stays internal until evals pass",
+      "Every response cites the exact internal policy document",
+      "Uncertain queries escalate cleanly to a manager",
+      "Tested internally on real edge cases before wider rollout",
     ],
-    note: "Illustrative pattern for an internal pilot — not a public chatbot claim.",
+    note: "Reference architecture for an internal pilot. We never deploy unguarded public chatbots.",
   },
 ] as const;
 
 export const buyerModes = [
   {
     id: "india-sme",
-    title: "India SME / owner-led",
+    title: "Founder & owner-led Indian businesses",
     description:
-      "Website, enquiry systems, WhatsApp handoff, and practical automation without enterprise ceremony.",
+      "High-converting websites, local & national SEO, WhatsApp enquiry routing, and practical automation without corporate red tape.",
     href: "/contact?buyer=india-sme",
     waIntent: "India SME consultation",
   },
   {
     id: "india-enterprise",
-    title: "India enterprise / multi-stakeholder",
+    title: "Mid-market & multi-location teams",
     description:
-      "Scoped builds, security questionnaire readiness, staging reviews, and a named engagement lead.",
+      "Custom web portals, data dashboards, vendor onboarding readiness, weekly staging demos, and one accountable delivery lead.",
     href: "/get-a-quote?buyer=india-enterprise",
     waIntent: "India enterprise proposal",
   },
   {
     id: "global",
-    title: "Global / offshore buyer",
+    title: "International & white-label partners",
     description:
-      "IST delivery, timezone overlap, NDA/IP terms, and USD or INR milestones from Jaipur.",
-    href: "/global-delivery",
+      "Senior Jaipur engineering with scheduled UK/EU/US/UAE overlap, NDA & IP assignment, and clean USD or INR milestone billing.",
+    href: "/offshore-development",
     waIntent: "Global delivery consultation",
   },
 ] as const;
@@ -88,7 +91,7 @@ export const trustCommitments = [
   },
   {
     title: "Accounts in your name",
-    body: "DNS, analytics, and repositories can live in your organisation. We do not hold the only copy.",
+    body: "DNS, analytics, and repositories live in your organisation. We never hold the only copy.",
   },
   {
     title: "Least-privilege access",
@@ -96,10 +99,10 @@ export const trustCommitments = [
   },
   {
     title: "Written decisions",
-    body: "Weekly review notes: decided, changed, blocked. Chat is not the contract.",
+    body: "Weekly review notes record what shipped, what changed, and what is waiting on approval.",
   },
   {
-    title: "WhatsApp response target",
-    body: "Mon–Sat 10:00–19:00 IST we aim to reply to website WhatsApp briefs within 15 minutes.",
+    title: "Fast human WhatsApp desk",
+    body: "Mon–Sat, 10:00–19:00 IST, a real person aims to reply to website WhatsApp briefs within 15 minutes.",
   },
 ] as const;

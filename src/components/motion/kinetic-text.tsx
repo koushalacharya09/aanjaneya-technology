@@ -21,7 +21,7 @@ export function KineticHeadline({
   return (
     <h1
       className={cn(
-        "text-display m-0 max-w-[16ch] text-balance text-inherit",
+        "m-0 max-w-[15ch] text-balance text-[clamp(2.6rem,5.8vw,5.25rem)] font-extrabold leading-[1.03] tracking-[-0.035em]",
         className,
       )}
     >
@@ -32,11 +32,11 @@ export function KineticHeadline({
         >
           <motion.span
             className="inline-block"
-            initial={reduceMotion === true ? false : { y: "110%" }}
+            initial={reduceMotion === true ? false : { y: "105%" }}
             animate={{ y: "0%" }}
             transition={{
-              duration: reduceMotion === true ? 0 : 0.55,
-              delay: reduceMotion === true ? 0 : 0.04 + i * 0.035,
+              duration: reduceMotion === true ? 0 : 0.52,
+              delay: reduceMotion === true ? 0 : 0.03 + i * 0.03,
               ease: [0.22, 1, 0.36, 1],
             }}
           >

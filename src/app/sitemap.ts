@@ -57,12 +57,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...cities.map((city) => ({
-      url: absoluteUrl(`/locations/${city.slug}`),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...cities
+      .filter((city) => city.slug !== "jaipur")
+      .map((city) => ({
+        url: absoluteUrl(`/locations/${city.slug}`),
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ...insights.map((article) => ({
       url: absoluteUrl(`/insights/${article.slug}`),
       lastModified: now,

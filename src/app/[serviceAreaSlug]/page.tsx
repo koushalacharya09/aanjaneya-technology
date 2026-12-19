@@ -26,5 +26,5 @@ export default async function ServiceAreaLandingPage({ params }: Props) {
   const { serviceAreaSlug } = await params;
   const landing = getLocationLanding(serviceAreaSlug);
   if (!landing) notFound();
-  permanentRedirect("/locations/jaipur");
+  permanentRedirect("/jaipur");
 }

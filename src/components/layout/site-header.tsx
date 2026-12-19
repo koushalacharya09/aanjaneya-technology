@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { Phone } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
 import { MegaMenu } from "@/components/layout/mega-menu";
@@ -13,7 +12,7 @@ import { ThemeControls } from "@/components/theme/theme-controls";
 import { useTheme } from "@/components/theme/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { contactLinks, site } from "@/content/site";
+import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -91,22 +90,15 @@ export function SiteHeader() {
 
         <MegaMenu tone={menuTone} />
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeControls className="hidden sm:inline-flex" />
-          <a
-            href={contactLinks.phoneHref}
-            className={cn(
-              "tap-target hidden items-center gap-2 px-2 py-2 text-sm font-medium transition-colors xl:inline-flex",
-              transparent || effectiveMode === "dark"
-                ? "text-white/75 hover:text-white"
-                : "text-ink/70 hover:text-ink",
-            )}
+          <Button
+            asChild
+            variant="primary"
+            size="sm"
+            className="hidden whitespace-nowrap sm:inline-flex"
           >
-            <Phone className="size-3.5" aria-hidden />
-            {site.phoneDisplay}
-          </a>
-          <Button asChild variant="primary" size="sm" className="hidden sm:inline-flex">
-            <Link href={site.primaryCta.href}>{site.primaryCta.label}</Link>
+            <Link href={site.primaryCta.href}>Free AI Audit</Link>
           </Button>
           <ThemeControls className="sm:hidden" />
           <MobileNav headerTone={menuTone} />
