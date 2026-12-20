@@ -10,6 +10,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buildWhatsAppBrief, whatsappHref } from "@/lib/whatsapp";
 
+type AuditCheck = {
+  category: string;
+  label: string;
+  status: "pass" | "warn" | "fail";
+  detail: string;
+};
+
 type AuditResult = {
   url: string;
   performance: number | null;
@@ -18,6 +25,8 @@ type AuditResult = {
   bestPractices: number | null;
   summary: string;
   strategy: string;
+  responseTimeMs?: number;
+  checks?: AuditCheck[];
 };
 
 export default function AuditPage() {
@@ -152,6 +161,32 @@ export default function AuditPage() {
                 ))}
               </dl>
               <p className="text-sm text-muted">{audit.summary}</p>
+              {audit.checks && audit.checks.length > 0 ? (
+                <ul className="space-y-2 border-t border-border pt-4">
+                  {audit.checks.map((c, idx) => (
+                    <li
+                      key={`${c.label}-${idx}`}
+                      className="flex items-start justify-between gap-3 rounded-md border border-border bg-paper px-3 py-2 text-xs"
+                    >
+                      <div>
+                        <span className="font-semibold text-ink">{c.label}</span>
+                        <p className="mt-0.5 text-muted">{c.detail}</p>
+                      </div>
+                      <span
+                        className={
+                          c.status === "pass"
+                            ? "shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300"
+                            : c.status === "warn"
+                              ? "shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300"
+                              : "shrink-0 rounded-full bg-red-500/15 px-2 py-0.5 font-semibold text-red-700 dark:text-red-300"
+                        }
+                      >
+                        {c.status.toUpperCase()}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {wa ? (
                 <a
                   href={wa}
