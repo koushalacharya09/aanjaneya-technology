@@ -5,6 +5,7 @@ import { WhatsAppCta } from "@/components/conversion/whatsapp-cta";
 import { LeadForm } from "@/components/forms/lead-form";
 import { AiToolCards } from "@/components/home/ai-tool-cards";
 import { HeroAuditBar } from "@/components/home/hero-audit-bar";
+import { HeroVideoBackdrop } from "@/components/home/hero-video-backdrop";
 import { KineticHeadline } from "@/components/motion/kinetic-text";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -53,45 +54,28 @@ export default function HomePage() {
         ]}
       />
 
-      {/* Flagship Hero — video-ready backdrop container */}
-      <section className="relative isolate flex min-h-[92svh] items-center overflow-hidden bg-void text-white">
-        {/* Future hero backdrop video mounts inside this layer */}
-        <div
-          id="hero-backdrop-slot"
-          className="pointer-events-none absolute inset-0 -z-10"
-          aria-hidden
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_30%,rgba(245,158,11,0.16),transparent_58%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(59,130,246,0.08),transparent_55%)]" />
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-              backgroundSize: "72px 72px",
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-void via-void/50 to-void/70" />
-        </div>
+      {/* Flagship Hero — full-bleed background video */}
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-void text-white">
+        <HeroVideoBackdrop />
 
         <Container className="relative z-10 py-28 pt-[calc(var(--header-height)+4.5rem)] lg:py-32 lg:pt-[calc(var(--header-height)+5.5rem)]">
-          <div className="max-w-4xl">
+          <div className="max-w-2xl lg:max-w-3xl">
             <p className="eyebrow text-saffron">{homeHero.eyebrow}</p>
             <div className="mt-6">
               <KineticHeadline text={homeHero.headline} className="text-white" />
             </div>
-            <p className="mt-7 max-w-2xl text-body-lg text-white/75">
+            <p className="mt-7 max-w-xl text-body-lg text-white/80">
               {homeHero.sub}
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-start">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-start">
               <HeroAuditBar />
               <div className="shrink-0">
                 <WhatsAppCta intent="Homepage hero" label="Chat on WhatsApp" />
               </div>
             </div>
 
-            <ul className="mt-10 grid gap-3 border-t border-white/10 pt-6 text-xs text-white/65 sm:grid-cols-3">
+            <ul className="mt-10 grid gap-3 border-t border-white/15 pt-6 text-xs text-white/75 sm:grid-cols-3">
               {homeHero.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-saffron" aria-hidden />
