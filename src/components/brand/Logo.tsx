@@ -11,7 +11,32 @@ type LogoProps = {
   size?: "sm" | "md" | "lg";
 };
 
-const heights = { sm: 36, md: 44, lg: 56 } as const;
+const heights = { sm: 32, md: 40, lg: 52 } as const;
+
+function LogoWordmark({
+  height,
+  tone,
+}: {
+  height: number;
+  tone: "light" | "dark";
+}) {
+  const src =
+    tone === "dark" ? "/brand/logo-dark.png" : "/brand/logo-light.png";
+  const width = Math.round(height * (925 / 208));
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={site.name}
+      width={width}
+      height={height}
+      style={{ height, width: "auto" }}
+      className="block max-w-full object-contain"
+      decoding="async"
+      loading="eager"
+    />
+  );
+}
 
 function LogoSvg({
   height,
@@ -101,7 +126,11 @@ export function Logo({
   const height = variant === "mark" ? Math.round(heights[size] * 0.9) : heights[size];
   const inner = (
     <span className={cn("inline-flex items-center", className)}>
-      <LogoSvg height={height} tone={tone} markOnly={variant === "mark"} />
+      {variant === "mark" ? (
+        <LogoSvg height={height} tone={tone} markOnly />
+      ) : (
+        <LogoWordmark height={height} tone={tone} />
+      )}
     </span>
   );
 
