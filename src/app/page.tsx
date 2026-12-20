@@ -55,27 +55,27 @@ export default function HomePage() {
       />
 
       {/* Flagship Hero — full-bleed background video */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-void text-white">
+      <section className="relative isolate flex min-h-[100svh] items-start overflow-hidden bg-void text-white md:items-center">
         <HeroVideoBackdrop />
 
-        <Container className="relative z-10 py-28 pt-[calc(var(--header-height)+4.5rem)] lg:py-32 lg:pt-[calc(var(--header-height)+5.5rem)]">
+        <Container className="relative z-10 pb-[36svh] pt-[calc(var(--header-height)+1.75rem)] md:py-28 md:pt-[calc(var(--header-height)+4.5rem)] lg:py-32 lg:pt-[calc(var(--header-height)+5.5rem)]">
           <div className="max-w-2xl lg:max-w-3xl">
             <p className="eyebrow text-saffron">{homeHero.eyebrow}</p>
-            <div className="mt-6">
+            <div className="mt-4 md:mt-6">
               <KineticHeadline text={homeHero.headline} className="text-white" />
             </div>
-            <p className="mt-7 max-w-xl text-body-lg text-white/80">
+            <p className="mt-4 max-w-xl text-body-lg text-white/80 md:mt-7">
               {homeHero.sub}
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start md:mt-10 md:gap-4">
               <HeroAuditBar />
               <div className="shrink-0">
                 <WhatsAppCta intent="Homepage hero" label="Chat on WhatsApp" />
               </div>
             </div>
 
-            <ul className="mt-10 grid gap-3 border-t border-white/15 pt-6 text-xs text-white/75 sm:grid-cols-3">
+            <ul className="mt-10 hidden gap-3 border-t border-white/15 pt-6 text-xs text-white/75 md:grid md:grid-cols-3">
               {homeHero.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-saffron" aria-hidden />
