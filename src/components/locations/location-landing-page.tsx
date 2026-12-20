@@ -153,6 +153,7 @@ export function LocationLandingPage({ landing }: { landing: LocationLanding }) {
           </div>
           <div className="rounded-md border border-white/10 bg-white/5 p-6 md:p-8">
             <LeadForm
+              surface="dark"
               formType={service === "website" ? "service" : "service"}
               defaultService={
                 service === "website"

@@ -476,7 +476,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <LeadForm formType="home" />
+            <LeadForm formType="home" surface="dark" />
           </div>
         </Container>
       </section>

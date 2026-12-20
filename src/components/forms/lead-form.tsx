@@ -30,6 +30,7 @@ type LeadFormProps = {
   defaultWebsiteUrl?: string;
   className?: string;
   compact?: boolean;
+  surface?: "auto" | "dark";
 };
 
 function schemaFor(formType: FormType) {
@@ -62,7 +63,15 @@ export function LeadForm({
   defaultWebsiteUrl = "",
   className,
   compact = false,
+  surface = "auto",
 }: LeadFormProps) {
+  const isDark = surface === "dark";
+  const labelClass = isDark ? "text-white/90" : undefined;
+  const mutedTextClass = isDark ? "text-white/75" : "text-muted";
+  const errorTextClass = isDark ? "text-caption text-red-300" : "text-caption text-danger";
+  const checkboxClass = isDark
+    ? "mt-0.5 border-white/40 bg-white/10 data-[state=checked]:border-saffron data-[state=checked]:bg-saffron"
+    : "mt-0.5";
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -199,14 +208,14 @@ export function LeadForm({
 
       <div className={cn("grid gap-4", !compact && "sm:grid-cols-2")}>
         <div className="space-y-2">
-          <Label htmlFor="name">Name</Label>
+          <Label htmlFor="name" className={labelClass}>Name</Label>
           <Input id="name" autoComplete="name" {...register("name")} />
           {errors.name ? (
-            <p className="text-caption text-danger">{errors.name.message}</p>
+            <p className={errorTextClass}>{errors.name.message}</p>
           ) : null}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">Phone</Label>
+          <Label htmlFor="phone" className={labelClass}>Phone</Label>
           <Input
             id="phone"
             type="tel"
@@ -216,13 +225,13 @@ export function LeadForm({
             {...register("phone")}
           />
           {errors.phone ? (
-            <p className="text-caption text-danger">{errors.phone.message}</p>
+            <p className={errorTextClass}>{errors.phone.message}</p>
           ) : null}
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email" className={labelClass}>Email</Label>
         <Input
           id="email"
           type="email"
@@ -230,20 +239,20 @@ export function LeadForm({
           {...register("email")}
         />
         {errors.email ? (
-          <p className="text-caption text-danger">{errors.email.message}</p>
+          <p className={errorTextClass}>{errors.email.message}</p>
         ) : null}
       </div>
 
       {!compact ? (
         <div className="space-y-2">
-          <Label htmlFor="businessName">Business name</Label>
+          <Label htmlFor="businessName" className={labelClass}>Business name</Label>
           <Input id="businessName" {...register("businessName")} />
         </div>
       ) : null}
 
       {(formType === "audit" || defaultWebsiteUrl) && (
         <div className="space-y-2">
-          <Label htmlFor="websiteUrl">Website URL</Label>
+          <Label htmlFor="websiteUrl" className={labelClass}>Website URL</Label>
           <Input
             id="websiteUrl"
             type="url"
@@ -251,7 +260,7 @@ export function LeadForm({
             {...register("websiteUrl")}
           />
           {errors.websiteUrl ? (
-            <p className="text-caption text-danger">
+            <p className={errorTextClass}>
               {errors.websiteUrl.message}
             </p>
           ) : null}
@@ -259,21 +268,21 @@ export function LeadForm({
       )}
 
       <div className="space-y-2">
-        <Label htmlFor="description">
+        <Label htmlFor="description" className={labelClass}>
           {formType === "audit"
             ? "Anything we should focus on?"
             : "How can we help?"}
         </Label>
         <Textarea id="description" rows={4} {...register("description")} />
         {errors.description ? (
-          <p className="text-caption text-danger">
+          <p className={errorTextClass}>
             {errors.description.message}
           </p>
         ) : null}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="intent">Intent</Label>
+        <Label htmlFor="intent" className={labelClass}>Intent</Label>
         <select
           id="intent"
           className="flex h-12 w-full rounded-xl border border-border bg-white px-4 text-sm text-[#0A0F1C]"
@@ -286,9 +295,9 @@ export function LeadForm({
         </select>
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-muted">
+      <label className={cn("flex items-start gap-3 text-sm", mutedTextClass)}>
         <Checkbox
-          className="mt-0.5"
+          className={checkboxClass}
           onCheckedChange={(checked) =>
             setValue("consent", checked === true, { shouldValidate: true })
           }
@@ -297,7 +306,11 @@ export function LeadForm({
           I agree to the{" "}
           <a
             href="/privacy-policy"
-            className="font-medium text-ink underline-offset-4 hover:underline"
+            className={
+              isDark
+                ? "font-medium text-white underline underline-offset-4 hover:text-saffron"
+                : "font-medium text-ink underline-offset-4 hover:underline"
+            }
           >
             Privacy Policy
           </a>{" "}
@@ -305,12 +318,12 @@ export function LeadForm({
         </span>
       </label>
       {errors.consent ? (
-        <p className="text-caption text-danger">{errors.consent.message}</p>
+        <p className={errorTextClass}>{errors.consent.message}</p>
       ) : null}
 
-      <label className="flex items-start gap-3 text-sm text-muted">
+      <label className={cn("flex items-start gap-3 text-sm", mutedTextClass)}>
         <Checkbox
-          className="mt-0.5"
+          className={checkboxClass}
           checked={whatsappOptIn}
           onCheckedChange={(checked) => setWhatsappOptIn(checked === true)}
         />
@@ -326,17 +339,23 @@ export function LeadForm({
           onSuccess={(token) =>
             setValue("turnstileToken", token, { shouldValidate: true })
           }
-          options={{ theme: "light" }}
+          options={{ theme: isDark ? "dark" : "light" }}
         />
       ) : null}
       {errors.turnstileToken ? (
-        <p className="text-caption text-danger">
+        <p className={errorTextClass}>
           {errors.turnstileToken.message}
         </p>
       ) : null}
 
       {serverError ? (
-        <p className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+        <p
+          className={
+            isDark
+              ? "rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+              : "rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger"
+          }
+        >
           {serverError}
         </p>
       ) : null}
@@ -348,7 +367,7 @@ export function LeadForm({
             ? "Request free audit"
             : "Send enquiry"}
       </Button>
-      <p className="text-caption text-muted">
+      <p className={cn("text-caption", mutedTextClass)}>
         Or call / WhatsApp {site.phoneDisplay}
       </p>
     </form>
